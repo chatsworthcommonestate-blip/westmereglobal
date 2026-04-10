@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Westmereglobal</title>
+  <meta name="description" content="Privacy Policy for Westmereglobal Limited. How we collect, use, and protect your personal data." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:       #FAFAF7;
+      --bg2:      #F2EDE4;
+      --bg3:      #E8E2D6;
+      --text:     #141820;
+      --text2:    #3D4358;
+      --muted:    #7C8196;
+      --green:    #2A5C46;
+      --green-lt: #3B7A5E;
+      --green-dk: #1A3D30;
+      --gold:     #B8975A;
+      --rule:     rgba(42,92,70,.1);
+      --serif:    'Cormorant Garamond', Georgia, serif;
+      --sans:     'Inter', system-ui, sans-serif;
+      --radius:   12px;
+      --max-w:    1200px;
+      --nav-h:    72px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    .nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); background: rgba(250,250,247,.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); z-index: 900; }
+    .nav-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 48px; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-mark { width: 32px; height: 32px; background: var(--green); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-text { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; color: var(--text); letter-spacing: .01em; }
+    .nav-links { list-style: none; display: flex; gap: 36px; }
+    .nav-links a { font-size: .8rem; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active-page { color: var(--green); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); transition: all .25s; }
+
+    /* HERO */
+    .legal-hero { padding: calc(var(--nav-h) + 72px) 0 56px; border-bottom: 1px solid var(--rule); }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 48px; }
+    .legal-hero-label { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 16px; }
+    .legal-hero-title { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 300; color: var(--text); line-height: 1.15; margin-bottom: 20px; }
+    .legal-hero-title em { font-style: italic; color: var(--green); }
+    .legal-hero-meta { font-size: .78rem; color: var(--muted); font-weight: 300; }
+
+    /* CONTENT */
+    .legal-body { padding: 72px 0 96px; }
+    .legal-layout { display: grid; grid-template-columns: 220px 1fr; gap: 80px; align-items: start; }
+    .legal-toc { position: sticky; top: calc(var(--nav-h) + 32px); }
+    .legal-toc-title { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 16px; }
+    .legal-toc ul { list-style: none; }
+    .legal-toc li { margin-bottom: 4px; }
+    .legal-toc a { font-size: .8rem; color: var(--muted); font-weight: 300; display: block; padding: 6px 0; border-left: 2px solid transparent; padding-left: 12px; transition: all .2s; }
+    .legal-toc a:hover { color: var(--green); border-color: var(--green); }
+    .legal-content section { margin-bottom: 56px; }
+    .legal-content h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; color: var(--text); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+    .legal-content h3 { font-size: .9rem; font-weight: 500; color: var(--text); margin: 24px 0 10px; letter-spacing: .02em; }
+    .legal-content p { font-size: .87rem; color: var(--text2); line-height: 1.8; margin-bottom: 14px; font-weight: 300; }
+    .legal-content ul { margin: 12px 0 20px 20px; }
+    .legal-content ul li { font-size: .87rem; color: var(--text2); line-height: 1.8; margin-bottom: 6px; font-weight: 300; }
+    .legal-content a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .legal-highlight { background: var(--bg2); border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 16px 20px; margin-bottom: 20px; }
+    .legal-highlight p { margin-bottom: 0; }
+
+    /* FOOTER */
+    .footer { background: var(--green-dk); color: rgba(255,255,255,.7); padding: 72px 0 40px; }
+    .footer-top { display: grid; grid-template-columns: 280px 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer-logo-mark { width: 32px; height: 32px; background: rgba(255,255,255,.15); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .footer-logo-text { font-family: var(--serif); font-size: 1.1rem; color: rgba(255,255,255,.9); font-weight: 400; }
+    .footer-tagline { font-size: .78rem; color: rgba(255,255,255,.4); font-weight: 300; line-height: 1.6; }
+    .footer-col-title { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.4); font-weight: 500; margin-bottom: 16px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 8px; }
+    .footer-links a { font-size: .82rem; color: rgba(255,255,255,.55); font-weight: 300; transition: color .2s; }
+    .footer-links a:hover { color: rgba(255,255,255,.9); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap; }
+    .footer-copy { font-size: .72rem; color: rgba(255,255,255,.35); font-weight: 300; line-height: 1.8; }
+    .footer-legal { font-size: .72rem; color: rgba(255,255,255,.3); font-weight: 300; line-height: 1.8; text-align: right; max-width: 500px; }
+
+    /* COOKIE BANNER */
+    #cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: var(--green-dk); color: rgba(255,255,255,.85); padding: 18px 48px; display: none; align-items: center; justify-content: space-between; gap: 24px; z-index: 9999; border-top: 1px solid rgba(255,255,255,.1); flex-wrap: wrap; }
+    #cookie-banner p { font-size: .8rem; font-weight: 300; line-height: 1.6; flex: 1; min-width: 260px; }
+    #cookie-banner a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+    .cookie-actions { display: flex; gap: 12px; flex-shrink: 0; }
+    .cookie-btn { padding: 9px 22px; border-radius: 4px; font-size: .78rem; font-weight: 400; letter-spacing: .06em; cursor: pointer; border: none; transition: all .2s; }
+    .cookie-btn-accept { background: var(--gold); color: #fff; }
+    .cookie-btn-accept:hover { background: #c9a466; }
+    .cookie-btn-decline { background: transparent; color: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.2); }
+    .cookie-btn-decline:hover { color: rgba(255,255,255,.9); border-color: rgba(255,255,255,.5); }
+
+    @media (max-width: 900px) {
+      .nav-inner { padding: 0 24px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .container { padding: 0 24px; }
+      .legal-layout { grid-template-columns: 1fr; }
+      .legal-toc { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; }
+      .footer-legal { text-align: left; }
+      #cookie-banner { padding: 18px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Westmereglobal Home">
+        <div class="nav-logo-mark">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M2 4L5.5 14L9 7L12.5 14L16 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="nav-logo-text">Westmereglobal</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="services.html">Our Services</a></li>
+        <li><a href="clients.html">Our Clients</a></li>
+        <li><a href="careers.html">Careers</a></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="legal-hero">
+    <div class="container">
+      <div class="legal-hero-label">Legal</div>
+      <h1 class="legal-hero-title">Privacy <em>Policy</em></h1>
+      <div class="legal-hero-meta">Westmereglobal Limited &middot; Last updated: April 2026</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="legal-body">
+    <div class="container">
+      <div class="legal-layout">
+
+        <!-- TOC -->
+        <aside class="legal-toc">
+          <div class="legal-toc-title">Contents</div>
+          <ul>
+            <li><a href="#who-we-are">1. Who We Are</a></li>
+            <li><a href="#data-collected">2. Data We Collect</a></li>
+            <li><a href="#how-we-use">3. How We Use It</a></li>
+            <li><a href="#legal-basis">4. Legal Basis</a></li>
+            <li><a href="#sharing">5. Sharing Data</a></li>
+            <li><a href="#retention">6. Data Retention</a></li>
+            <li><a href="#cookies">7. Cookies</a></li>
+            <li><a href="#your-rights">8. Your Rights</a></li>
+            <li><a href="#transfers">9. International Transfers</a></li>
+            <li><a href="#contact">10. Contact Us</a></li>
+          </ul>
+        </aside>
+
+        <!-- CONTENT -->
+        <div class="legal-content">
+
+          <div class="legal-highlight">
+            <p>Westmereglobal Limited is the data controller for information collected via this website. We are committed to handling your personal data lawfully, transparently, and with care. This policy explains what we collect, why, and how.</p>
+          </div>
+
+          <section id="who-we-are">
+            <h2>1. Who We Are</h2>
+            <p>Westmereglobal Limited is a private limited company incorporated in Gibraltar (Company No. 125755, Registry Ref. GICO.125755-54), with its registered office at Unit G02, Eurocity, Europort Avenue, Gibraltar GX11 1AA.</p>
+            <p>We operate this website at westmere.global as a private investment office. We do not conduct regulated financial services activities in our own name.</p>
+          </section>
+
+          <section id="data-collected">
+            <h2>2. Data We Collect</h2>
+            <h3>Information you provide directly</h3>
+            <p>When you use our contact or introduction form, we collect:</p>
+            <ul>
+              <li>Your name</li>
+              <li>Your email address</li>
+              <li>Your company or organisation name (if provided)</li>
+              <li>The content of your message</li>
+            </ul>
+            <h3>Information collected automatically</h3>
+            <p>When you browse this website, we may collect technical information such as your IP address, browser type, device type, pages visited, and time spent on pages. This is collected via cookies and similar technologies where you have consented — see Section 7.</p>
+          </section>
+
+          <section id="how-we-use">
+            <h2>3. How We Use Your Data</h2>
+            <p>We use the information we collect solely to:</p>
+            <ul>
+              <li>Respond to enquiries and introductions submitted through our contact form</li>
+              <li>Assess whether a commercial or investment relationship may be appropriate</li>
+              <li>Understand how visitors use our website and improve its performance (analytics, consent-dependent)</li>
+              <li>Comply with any applicable legal obligations</li>
+            </ul>
+            <p>We do not use your data for marketing, advertising, or automated decision-making.</p>
+          </section>
+
+          <section id="legal-basis">
+            <h2>4. Legal Basis for Processing</h2>
+            <p>We process your data on the following legal bases under applicable data protection law:</p>
+            <ul>
+              <li><strong>Legitimate interests</strong> — responding to your enquiry and maintaining business records of contacts</li>
+              <li><strong>Consent</strong> — for analytics cookies, where you have accepted our cookie policy</li>
+              <li><strong>Legal obligation</strong> — where we are required by law to retain or process certain information</li>
+            </ul>
+          </section>
+
+          <section id="sharing">
+            <h2>5. Sharing Your Data</h2>
+            <p>We do not sell, rent, or share your personal data with third parties for commercial purposes.</p>
+            <p>We may share data only in the following limited circumstances:</p>
+            <ul>
+              <li>With professional advisers (legal, accounting) where necessary and bound by confidentiality obligations</li>
+              <li>If required by law, court order, or regulatory authority</li>
+              <li>In the event of a corporate restructuring or transfer of the business, where your data forms part of the assets transferred — you would be notified in advance</li>
+            </ul>
+          </section>
+
+          <section id="retention">
+            <h2>6. Data Retention</h2>
+            <p>We retain enquiry and contact form data for up to <strong>3 years</strong> from the date of receipt, after which it is securely deleted unless a continuing relationship or legal obligation requires longer retention.</p>
+            <p>Technical/analytics data is retained for no longer than 26 months.</p>
+          </section>
+
+          <section id="cookies">
+            <h2>7. Cookies</h2>
+            <p>This website uses cookies. Please refer to our <a href="cookies.html">Cookie Policy</a> for full details of the cookies we use, why we use them, and how to manage your preferences.</p>
+          </section>
+
+          <section id="your-rights">
+            <h2>8. Your Rights</h2>
+            <p>Depending on your location and applicable law, you may have the following rights regarding your personal data:</p>
+            <ul>
+              <li><strong>Access</strong> — request a copy of the personal data we hold about you</li>
+              <li><strong>Rectification</strong> — request that inaccurate data be corrected</li>
+              <li><strong>Erasure</strong> — request that we delete your data where there is no compelling reason for continued processing</li>
+              <li><strong>Restriction</strong> — request that we restrict how we process your data</li>
+              <li><strong>Portability</strong> — receive your data in a structured, machine-readable format</li>
+              <li><strong>Objection</strong> — object to processing based on legitimate interests</li>
+              <li><strong>Withdraw consent</strong> — where processing is based on consent, withdraw it at any time</li>
+            </ul>
+            <p>To exercise any of these rights, please contact us using the details in Section 10. We will respond within 30 days.</p>
+          </section>
+
+          <section id="transfers">
+            <h2>9. International Data Transfers</h2>
+            <p>Westmereglobal Limited is incorporated in Gibraltar, a jurisdiction which the UK has recognised as providing adequate data protection. Where data may be processed outside Gibraltar or the UK/EEA (for example, where cloud infrastructure is used), we ensure that appropriate safeguards are in place, such as standard contractual clauses.</p>
+          </section>
+
+          <section id="contact">
+            <h2>10. Contact Us</h2>
+            <p>For any queries about this Privacy Policy, to exercise your data rights, or to raise a concern, please contact us at:</p>
+            <p><strong>Westmereglobal Limited</strong><br>
+            Unit G02, Eurocity, Europort Avenue<br>
+            Gibraltar GX11 1AA<br>
+            Website: westmere.global</p>
+            <p>You also have the right to lodge a complaint with the Gibraltar Regulatory Authority (GRA), the supervisory authority for data protection in Gibraltar, at <strong>www.gra.gi</strong>.</p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-mark">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M2 4L5.5 14L9 7L12.5 14L16 4" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="footer-logo-text">Westmereglobal</span>
+          </div>
+          <div class="footer-tagline">Patient Capital. Permanent Horizon.</div>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="clients.html">Our Clients</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Portfolio</div>
+          <ul class="footer-links">
+            <li><a href="https://ccyfx.com" target="_blank" rel="noopener">CCYFX</a></li>
+            <li><a href="https://cspsoftware.com" target="_blank" rel="noopener">CSP Software</a></li>
+            <li><a href="https://hpt.group" target="_blank" rel="noopener">HPT Group</a></li>
+            <li><span style="font-size:13px;font-weight:300;color:rgba(255,255,255,.5);">R&amp;D Tax Credit</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal</div>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          &copy; 2026 Westmereglobal Limited. All rights reserved.<br>
+          Westmereglobal Limited &middot; Private Limited Company &middot; Company No. 125755 &middot; Registry Ref. GICO.125755-54
+        </div>
+        <div class="footer-legal">
+          Registered Office: Unit G02, Eurocity, Europort Avenue, Gibraltar GX11 1AA &middot; westmere.global<br>
+          This website is for informational purposes only and does not constitute an offer or invitation to invest.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookie-banner" role="region" aria-label="Cookie consent">
+    <p>We use cookies to understand how visitors use our website. By clicking <strong>Accept</strong> you consent to our use of analytics cookies. <a href="cookies.html">Cookie Policy</a> &middot; <a href="privacy.html">Privacy Policy</a></p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-btn-decline" id="cookie-decline">Decline</button>
+      <button class="cookie-btn cookie-btn-accept" id="cookie-accept">Accept</button>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+    (function () {
+      if (!localStorage.getItem('wg_cookie_consent')) {
+        document.getElementById('cookie-banner').style.display = 'flex';
+      }
+      document.getElementById('cookie-accept').addEventListener('click', function () {
+        localStorage.setItem('wg_cookie_consent', 'accepted');
+        document.getElementById('cookie-banner').style.display = 'none';
+      });
+      document.getElementById('cookie-decline').addEventListener('click', function () {
+        localStorage.setItem('wg_cookie_consent', 'declined');
+        document.getElementById('cookie-banner').style.display = 'none';
+      });
+
+      var hamburger = document.getElementById('hamburger');
+      if (hamburger) {
+        hamburger.addEventListener('click', function () {
+          this.classList.toggle('open');
+        });
+      }
+    }());
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Clients — Westmereglobal</title>
+  <meta name="description" content="Four active holdings and one successful exit, spanning regulated payments, enterprise software and professional services. The Westmereglobal portfolio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────────────── */
+    :root {
+      --bg:       #FAFAF7;
+      --bg2:      #F2EDE4;
+      --bg3:      #E8E2D6;
+      --text:     #141820;
+      --text2:    #3D4358;
+      --muted:    #7C8196;
+      --green:    #2A5C46;
+      --green-lt: #3B7A5E;
+      --green-dk: #1A3D30;
+      --gold:     #B8975A;
+      --gold-lt:  #D4AE72;
+      --gold-dk:  #8A6E38;
+      --rule:     rgba(42,92,70,.1);
+      --serif:    'Cormorant Garamond', Georgia, serif;
+      --sans:     'Inter', system-ui, sans-serif;
+      --radius:   6px;
+      --radius-lg:12px;
+      --shadow:   0 4px 24px rgba(20,24,32,.07);
+      --shadow-md:0 8px 40px rgba(20,24,32,.10);
+      --max-w:    1200px;
+      --nav-h:    72px;
+    }
+
+    /* ─── RESET ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ─── SCROLL PROGRESS ────────────────────────────────────────── */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--green);
+      z-index: 9998;
+      transition: width .1s linear;
+    }
+
+    /* ─── PRELOADER ──────────────────────────────────────────────── */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+    #preloader.done { opacity: 0; visibility: hidden; }
+    .pre-logo {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      color: var(--green);
+      text-transform: uppercase;
+    }
+    .pre-bar-track {
+      width: 200px;
+      height: 2px;
+      background: var(--bg3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .pre-bar {
+      height: 100%;
+      width: 0;
+      background: var(--green);
+      border-radius: 2px;
+      animation: preLoad 1.6s ease forwards;
+    }
+    @keyframes preLoad {
+      0%  { width: 0; }
+      60% { width: 70%; }
+      100%{ width: 100%; }
+    }
+
+    /* ─── NAV ────────────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 500;
+      transition: background .35s ease, box-shadow .35s ease;
+    }
+    .nav.scrolled {
+      background: rgba(250,250,247,.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 1px 0 var(--rule), 0 4px 16px rgba(20,24,32,.06);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      color: var(--text);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: .78rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text2);
+      position: relative;
+      transition: color .25s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--green);
+      transition: width .3s ease;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active-page {
+      color: var(--green);
+      font-weight: 500;
+    }
+    .nav-links a.active-page::after { width: 100%; }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all .3s ease;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile overlay */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(250,250,247,.98);
+      z-index: 490;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+    .nav-overlay.open { opacity: 1; }
+    .nav-overlay a {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: .04em;
+      color: var(--text);
+      transition: color .2s;
+    }
+    .nav-overlay a:hover, .nav-overlay a.active-page { color: var(--green); }
+
+    /* ─── BACK TO TOP ────────────────────────────────────────────── */
+    .back-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 44px;
+      height: 44px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 400;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .3s, transform .3s;
+      box-shadow: 0 4px 16px rgba(42,92,70,.35);
+    }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--green-lt); }
+    .back-top svg { width: 18px; height: 18px; }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ─── SHARED LAYOUT ──────────────────────────────────────────── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .section { padding: 100px 0; }
+    .section-label {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+    .section-heading em {
+      font-style: italic;
+      color: var(--green);
+    }
+    .section-intro {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text2);
+      max-width: 640px;
+      line-height: 1.8;
+      margin-bottom: 56px;
+    }
+    .rule-top {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin-bottom: 64px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: background .25s, transform .2s, color .25s, border-color .25s;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .btn-primary:hover {
+      background: var(--green-lt);
+      border-color: var(--green-lt);
+      transform: translateY(-1px);
+    }
+    .btn-ghost-white {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,.45);
+    }
+    .btn-ghost-white:hover {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.7);
+      transform: translateY(-1px);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .btn-gold:hover {
+      background: var(--gold-lt);
+      border-color: var(--gold-lt);
+      transform: translateY(-1px);
+    }
+    .btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+
+    /* ─── HERO ───────────────────────────────────────────────────── */
+    .hero {
+      min-height: 70vh;
+      padding-top: var(--nav-h);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg2);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(184,151,90,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(42,92,70,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 80px 0;
+    }
+    .hero-eyebrow {
+      font-size: .7rem;
+      font-weight: 400;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero-heading {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 36px;
+      letter-spacing: -.01em;
+    }
+    .hero-heading .slash {
+      color: var(--bg3);
+      font-weight: 200;
+      margin: 0 4px;
+    }
+    .hero-heading em {
+      font-style: italic;
+      color: var(--green);
+    }
+    .hero-sub {
+      max-width: 580px;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--text2);
+      line-height: 1.8;
+      border-left: 2px solid var(--gold);
+      padding-left: 20px;
+    }
+    .hero-scroll {
+      margin-top: 64px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hero-scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--muted);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { width: 40px; opacity: 1; }
+      50%       { width: 60px; opacity: .5; }
+    }
+
+    /* ─── STATS STRIP ────────────────────────────────────────────── */
+    .stats-strip {
+      background: #fff;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .stats-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      padding: 52px 40px;
+      border-top: 3px solid var(--green);
+      position: relative;
+    }
+    .stat-item + .stat-item {
+      border-left: 1px solid var(--rule);
+    }
+    .stat-number {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 4vw, 4rem);
+      font-weight: 300;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .stat-label {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── ACTIVE HOLDINGS ────────────────────────────────────────── */
+    .holdings-section { background: var(--bg2); }
+
+    /* ─── HOLDING CARD ───────────────────────────────────────────── */
+    .holding-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 40px;
+      transition: box-shadow .3s ease, transform .3s ease;
+    }
+    .holding-card:last-of-type { margin-bottom: 0; }
+    .holding-card:hover {
+      box-shadow: 0 16px 60px rgba(20,24,32,.13);
+      transform: translateY(-2px);
+    }
+    .holding-card-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+    }
+    .holding-card.alt .holding-card-inner {
+      direction: rtl;
+    }
+    .holding-card.alt .holding-card-inner > * {
+      direction: ltr;
+    }
+    .holding-content {
+      padding: 56px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .holding-info {
+      background: var(--bg);
+      padding: 56px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 1px solid var(--bg3);
+    }
+    .holding-card.alt .holding-info {
+      border-left: none;
+      border-right: 1px solid var(--bg3);
+    }
+    .holding-sector {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      background: rgba(42,92,70,.08);
+      color: var(--green);
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      width: fit-content;
+    }
+    .holding-name {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .holding-url {
+      font-size: .78rem;
+      color: var(--muted);
+      letter-spacing: .06em;
+      margin-bottom: 24px;
+    }
+    .holding-jurisdictions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .holding-jurisdiction {
+      font-size: .75rem;
+      color: var(--text2);
+      background: var(--bg2);
+      border: 1px solid var(--bg3);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-weight: 300;
+    }
+    .holding-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 28px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+      animation: pulse-dot 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(42,92,70,.5);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(42,92,70,0);
+        transform: scale(1.1);
+      }
+    }
+    .holding-description {
+      font-size: .92rem;
+      font-weight: 300;
+      color: var(--text2);
+      line-height: 1.85;
+    }
+    .holding-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--rule);
+      margin: 28px 0;
+    }
+    .holding-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .holding-metric {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: .88rem;
+      color: var(--text2);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+    .holding-metric::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+    .holding-info-label {
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* ─── PAST INVESTMENTS ───────────────────────────────────────── */
+    .past-section { background: #fff; }
+    .exit-card {
+      background: var(--bg);
+      border: 1.5px solid var(--bg3);
+      border-radius: var(--radius-lg);
+      padding: 52px 56px;
+      max-width: 820px;
+      position: relative;
+      overflow: hidden;
+    }
+    .exit-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--bg3) 0%, var(--muted) 100%);
+    }
+    .exit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border: 1.5px solid var(--bg3);
+      border-radius: 20px;
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .exit-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .exit-name {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .exit-sector {
+      font-size: .75rem;
+      font-weight: 400;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--bg3);
+      margin-bottom: 28px;
+    }
+    .exit-description {
+      font-size: .95rem;
+      font-weight: 300;
+      color: var(--text2);
+      line-height: 1.9;
+      max-width: 640px;
+      margin-bottom: 24px;
+    }
+    .exit-note {
+      font-size: .8rem;
+      font-style: italic;
+      color: var(--muted);
+      padding-left: 16px;
+      border-left: 2px solid var(--bg3);
+    }
+
+    /* ─── SELECTION APPROACH ─────────────────────────────────────── */
+    .approach-section { background: var(--bg2); }
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 80px;
+      align-items: start;
+    }
+    .approach-text p {
+      font-size: .95rem;
+      font-weight: 300;
+      color: var(--text2);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+    .approach-text p:last-of-type { margin-bottom: 0; }
+    .pull-quote {
+      margin: 44px 0;
+      padding: 24px 28px;
+      border-left: 3px solid var(--gold);
+      background: rgba(255,255,255,.7);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .pull-quote p {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .pull-quote cite {
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-style: normal;
+    }
+
+    /* Accordion */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: sticky;
+      top: calc(var(--nav-h) + 24px);
+      border: 1px solid var(--bg3);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .accordion-item {
+      border-bottom: 1px solid var(--bg3);
+    }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 28px;
+      text-align: left;
+      transition: background .2s;
+    }
+    .accordion-trigger:hover { background: var(--bg); }
+    .accordion-trigger.open { background: rgba(42,92,70,.04); }
+    .accordion-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .accordion-trigger.open .accordion-title { color: var(--green); }
+    .accordion-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform .3s ease, color .25s;
+    }
+    .accordion-trigger.open .accordion-icon {
+      transform: rotate(45deg);
+      color: var(--green);
+    }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+    }
+    .accordion-body.open { max-height: 240px; }
+    .accordion-content {
+      padding: 4px 28px 24px;
+      font-size: .88rem;
+      font-weight: 300;
+      color: var(--text2);
+      line-height: 1.85;
+    }
+
+    /* ─── CTA SECTION ────────────────────────────────────────────── */
+    .cta-section {
+      background: var(--green);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(26,61,48,.5) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .cta-label {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 20px;
+    }
+    .cta-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .cta-sub {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.7);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 44px;
+    }
+    .cta-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────── */
+    .footer {
+      background: var(--green-dk);
+      color: rgba(255,255,255,.7);
+      padding: 72px 0 40px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 280px 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .footer-logo-text {
+      font-family: var(--serif);
+      font-size: .95rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+    .footer-tagline {
+      font-size: .83rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.55);
+      max-width: 240px;
+    }
+    .footer-col-title {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: .85rem;
+      color: rgba(255,255,255,.6);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--gold-lt); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-size: .75rem;
+      color: rgba(255,255,255,.35);
+      line-height: 1.7;
+    }
+    .footer-legal {
+      font-size: .72rem;
+      color: rgba(255,255,255,.3);
+      text-align: right;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .approach-grid { grid-template-columns: 1fr; gap: 48px; }
+      .accordion { position: static; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-overlay { display: flex; }
+      .nav-inner { padding: 0 24px; }
+      .container { padding: 0 24px; }
+      .section { padding: 72px 0; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .stat-item:nth-child(1),
+      .stat-item:nth-child(2) { border-bottom: 1px solid var(--rule); }
+      .stat-item:nth-child(2) { border-left: 1px solid var(--rule); }
+      .stat-item:nth-child(4) { border-left: 1px solid var(--rule); }
+      .holding-card-inner { grid-template-columns: 1fr; direction: ltr !important; }
+      .holding-card.alt .holding-card-inner { direction: ltr; }
+      .holding-content { padding: 40px 36px; }
+      .holding-info {
+        padding: 36px 36px 40px;
+        border-left: none !important;
+        border-right: none !important;
+        border-top: 1px solid var(--bg3);
+      }
+      .exit-card { padding: 40px 36px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-top .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .footer-legal { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .hero-heading { font-size: 3rem; }
+      .stats-inner { grid-template-columns: 1fr; }
+      .stat-item + .stat-item { border-left: none; border-top: 1px solid var(--rule); }
+      .stat-item:nth-child(1),
+      .stat-item:nth-child(2) { border-bottom: none; }
+      .stat-item { border-top: none; border-left: none; }
+      .stat-item:first-child { border-top: 3px solid var(--green); }
+      .holding-content { padding: 32px 24px; }
+      .holding-info { padding: 28px 24px 32px; }
+      .exit-card { padding: 32px 24px; }
+      .cta-section { padding: 72px 0; }
+      .footer-top { grid-template-columns: 1fr; }
+      .back-top { bottom: 20px; right: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── SCROLL PROGRESS ────────────────────────────────────────── -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ── PRELOADER ──────────────────────────────────────────────── -->
+  <div id="preloader" role="status" aria-label="Loading">
+    <div class="pre-logo">Westmereglobal</div>
+    <div class="pre-bar-track">
+      <div class="pre-bar"></div>
+    </div>
+  </div>
+
+  <!-- ── BACK TO TOP ────────────────────────────────────────────── -->
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- ── NAV ───────────────────────────────────────────────────── -->
+  <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Westmereglobal Home">
+        <svg class="nav-logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="6" fill="#2A5C46"/>
+          <path d="M6 10 L11.5 26 L18 15 L24.5 26 L30 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="nav-logo-text">Westmereglobal</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="services.html">Our Services</a></li>
+        <li><a href="clients.html" class="active-page" aria-current="page">Our Clients</a></li>
+        <li><a href="careers.html">Careers</a></li>
+      </ul>
+
+      <button class="nav-hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div class="nav-overlay" id="navOverlay" role="dialog" aria-label="Navigation menu" aria-modal="true">
+    <a href="about.html">Our Story</a>
+    <a href="services.html">Our Services</a>
+    <a href="clients.html" class="active-page">Our Clients</a>
+    <a href="careers.html">Careers</a>
+  </div>
+
+  <!-- ── HERO ──────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-eyebrow reveal">Our Portfolio</div>
+      <h1 class="hero-heading reveal reveal-delay-1">
+        Our<span class="slash">/</span><em>Clients.</em>
+      </h1>
+      <p class="hero-sub reveal reveal-delay-2">
+        Four active holdings and one successful exit, spanning regulated payments, enterprise software and professional services.
+      </p>
+      <div class="hero-scroll reveal reveal-delay-3" aria-hidden="true">
+        <span class="hero-scroll-line"></span>
+        Scroll to explore
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS STRIP ────────────────────────────────────────────── -->
+  <div class="stats-strip" role="region" aria-label="Portfolio overview">
+    <div class="stats-inner">
+      <div class="stat-item reveal">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Active Holdings</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Jurisdictions</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number">1</div>
+        <div class="stat-label">Successful Exit</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Privately Held</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ACTIVE HOLDINGS ────────────────────────────────────────── -->
+  <section class="section holdings-section" id="holdings" role="region" aria-label="Active holdings">
+    <div class="container">
+      <hr class="rule-top" />
+      <span class="section-label reveal">Active Holdings</span>
+      <h2 class="section-heading reveal reveal-delay-1">Three businesses.<br><em>One standard.</em></h2>
+      <p class="section-intro reveal reveal-delay-2">
+        We take concentrated positions in businesses we understand deeply. Each holding benefits from the same rigorous operational discipline, long-term capital commitment, and direct principal engagement that has defined Westmereglobal since its founding in February 2022.
+      </p>
+
+      <!-- Card 1: CCYFX -->
+      <article class="holding-card reveal" aria-label="CCYFX holding">
+        <div class="holding-card-inner">
+          <div class="holding-content">
+            <div class="holding-sector">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              Fintech &middot; Regulated Payments
+            </div>
+            <h3 class="holding-name">CCYFX</h3>
+            <div class="holding-url">ccyfx.com</div>
+            <div class="holding-jurisdictions" aria-label="Jurisdictions">
+              <span class="holding-jurisdiction">&#127464;&#127462; BC Canada</span>
+              <span class="holding-jurisdiction">&#127469;&#127472; Hong Kong SAR</span>
+              <span class="holding-jurisdiction">&#127482;&#127480; Wyoming USA</span>
+            </div>
+            <div class="holding-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              Active
+            </div>
+            <p class="holding-description">
+              A regulated cross-border payments and FX platform. Operating from British Columbia and Hong Kong SAR, delivering institutional-grade execution with a boutique service model. Licensed as an MSO in Hong Kong and an MSB in British Columbia and Wyoming.
+            </p>
+          </div>
+          <div class="holding-info">
+            <div class="holding-info-label">Key Attributes</div>
+            <div class="holding-metrics">
+              <div class="holding-metric">Licensed in 3 jurisdictions</div>
+              <div class="holding-metric">Cross-border FX &amp; payments</div>
+              <div class="holding-metric">Institutional-grade compliance</div>
+            </div>
+            <div class="holding-divider"></div>
+            <a href="https://www.ccyfx.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="Visit CCYFX website">
+              Visit CCYFX
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: CSP Software (alternate layout) -->
+      <article class="holding-card alt reveal" aria-label="CSP Software holding">
+        <div class="holding-card-inner">
+          <div class="holding-content">
+            <div class="holding-sector">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+              Advisory &amp; Technology
+            </div>
+            <h3 class="holding-name">CSP Software</h3>
+            <div class="holding-url" style="font-size:11px;opacity:.7;">Ravenstone Advisory FZC · Ajman, UAE</div>
+            <div class="holding-url">cspsoftware.com</div>
+            <div class="holding-jurisdictions" aria-label="Jurisdictions">
+              <span class="holding-jurisdiction">&#127468;&#127463; United Kingdom</span>
+              <span class="holding-jurisdiction">&#127462;&#127466; UAE (Ajman)</span>
+              <span class="holding-jurisdiction">&#127482;&#127480; United States</span>
+            </div>
+            <div class="holding-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              Active
+            </div>
+            <p class="holding-description">
+              A specialist advisory and software group operating as Ravenstone Advisory FZC in Ajman, UAE. CSP Software serves compliance-intensive businesses and professional services firms with enterprise-grade tooling and advisory infrastructure across the United Kingdom, UAE, and United States. One legal entity.
+            </p>
+          </div>
+          <div class="holding-info">
+            <div class="holding-info-label">Key Attributes</div>
+            <div class="holding-metrics">
+              <div class="holding-metric">Enterprise advisory tools</div>
+              <div class="holding-metric">UAE Free Zone incorporated</div>
+              <div class="holding-metric">Multi-jurisdiction presence</div>
+            </div>
+            <div class="holding-divider"></div>
+            <a href="https://www.cspsoftware.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="Visit CSP Software website">
+              Visit CSP Software
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: HPT Group -->
+      <article class="holding-card reveal" aria-label="HPT Group holding">
+        <div class="holding-card-inner">
+          <div class="holding-content">
+            <div class="holding-sector">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Offshore Advisory &amp; Structuring
+            </div>
+            <h3 class="holding-name">HPT Group</h3>
+            <div class="holding-url" style="font-size:11px;opacity:.7;">HPT Group Ltd · HPT Group Limited · HPT Group LLC</div>
+            <div class="holding-url">hpt.group</div>
+            <div class="holding-jurisdictions" aria-label="Jurisdictions">
+              <span class="holding-jurisdiction">&#127468;&#127463; UK (HPT Group Ltd)</span>
+              <span class="holding-jurisdiction">&#127469;&#127472; Hong Kong (HPT Group Limited)</span>
+              <span class="holding-jurisdiction">&#127482;&#127480; Wyoming (HPT Group LLC)</span>
+            </div>
+            <div class="holding-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              Active &middot; 3 entities
+            </div>
+            <p class="holding-description">
+              An international offshore advisory and structuring firm serving entrepreneurs, founders, family offices and fintech businesses across 65+ jurisdictions. HPT Group designs and implements compliant cross-border structures covering offshore company formations, trusts and asset protection, international banking, citizenship by investment, tax residency planning, fintech licensing, and deal structuring.
+            </p>
+          </div>
+          <div class="holding-info">
+            <div class="holding-info-label">Key Attributes</div>
+            <div class="holding-metrics">
+              <div class="holding-metric">65+ jurisdiction coverage</div>
+              <div class="holding-metric">Compliance-first structuring</div>
+              <div class="holding-metric">Senior-led engagements</div>
+            </div>
+            <div class="holding-divider"></div>
+            <a href="https://www.hpt.group" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="Visit HPT Group website">
+              Visit HPT Group
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: R&D Tax Credit LLC -->
+      <article class="holding-card alt reveal" aria-label="R&D Tax Credit LLC holding">
+        <div class="holding-card-inner">
+          <div class="holding-content">
+            <div class="holding-sector">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Tax Technology
+            </div>
+            <h3 class="holding-name">R&amp;D Tax Credit</h3>
+            <div class="holding-url">taxcredit4u.com</div>
+            <div class="holding-jurisdictions" aria-label="Jurisdictions">
+              <span class="holding-jurisdiction">&#127482;&#127480; Wyoming, USA</span>
+              <span class="holding-jurisdiction">&#127482;&#127480; United States</span>
+            </div>
+            <div class="holding-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              Active
+            </div>
+            <p class="holding-description">
+              A Wyoming-based software company providing specialist R&amp;D tax credit calculation, documentation and filing tools to Certified Public Accountants and tax professionals across the United States. The platform transforms one of the most technically demanding areas of US tax law into a systematic, software-led workflow — enabling CPA firms to offer R&amp;D tax credit services at scale.
+            </p>
+          </div>
+          <div class="holding-info">
+            <div class="holding-info-label">Key Attributes</div>
+            <div class="holding-metrics">
+              <div class="holding-metric">CPA-focused platform</div>
+              <div class="holding-metric">Section 41 R&amp;D credits</div>
+              <div class="holding-metric">Nationwide US client base</div>
+            </div>
+            <div class="holding-divider"></div>
+            <a href="https://www.taxcredit4u.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="Visit R&amp;D Tax Credit website">
+              Visit taxcredit4u.com
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ── PAST INVESTMENTS ───────────────────────────────────────── -->
+  <section class="section past-section" id="exits" role="region" aria-label="Past investments">
+    <div class="container">
+      <hr class="rule-top" />
+      <span class="section-label reveal">Past Investments</span>
+      <h2 class="section-heading reveal reveal-delay-1">A track record of<br><em>realised value.</em></h2>
+      <p class="section-intro reveal reveal-delay-2">
+        Our first fully realised exit demonstrated that disciplined stewardship can generate meaningful returns while leaving a business stronger than it was found. Capital returned, lessons retained.
+      </p>
+
+      <div class="exit-card reveal reveal-delay-3" role="article" aria-label="Offshore Opulent - divested holding">
+        <div class="exit-badge">
+          <span class="exit-badge-dot" aria-hidden="true"></span>
+          Divested &middot; July 2023
+        </div>
+        <h3 class="exit-name">Offshore Opulent</h3>
+        <div class="exit-sector">Offshore Company Formation &amp; Corporate Services</div>
+        <p class="exit-description">
+          A specialist offshore company formation and corporate services consultancy serving entrepreneurs and internationally mobile business owners seeking structured corporate arrangements across multiple jurisdictions. Successfully divested in July 2023 — Westmereglobal's first fully realised exit.
+        </p>
+        <p class="exit-note">Proceeds recycled into core portfolio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SELECTION APPROACH ─────────────────────────────────────── -->
+  <section class="section approach-section" id="approach" role="region" aria-label="Our selection approach">
+    <div class="container">
+      <hr class="rule-top" />
+      <span class="section-label reveal">Our Approach</span>
+      <h2 class="section-heading reveal reveal-delay-1">How we choose<br><em>our holdings.</em></h2>
+
+      <div class="approach-grid">
+
+        <!-- Left: text + pull quote -->
+        <div class="approach-text reveal reveal-delay-2">
+          <p>
+            We do not operate a broad diversified strategy. Every position in the Westmereglobal portfolio is the result of a deliberate, often extended period of assessment — of the business, the market, and above all, the people running it. We back businesses we would be comfortable holding indefinitely, which means the bar for entry is correspondingly high.
+          </p>
+          <p>
+            Our selection process is principally conviction-led. We are not looking for businesses that fit a template; we are looking for businesses where our involvement — capital, judgment, relationships, and accountability — creates a meaningfully better outcome than the absence of it. We are not passive investors, and we do not take passive positions.
+          </p>
+
+          <div class="pull-quote" role="blockquote">
+            <p>"We measure our selection discipline not by what we own, but by what we have chosen not to pursue."</p>
+            <cite>— Westmereglobal, investment framework</cite>
+          </div>
+
+          <p>
+            Geography and regulatory complexity are not deterrents — they are sources of defensible moat. Our portfolio spans six jurisdictions precisely because we have built the operational and legal infrastructure to operate effectively in each of them. Where others see friction, we see a filter.
+          </p>
+        </div>
+
+        <!-- Right: accordion -->
+        <div class="reveal reveal-delay-3">
+          <div class="accordion" role="list" aria-label="Selection criteria">
+
+            <div class="accordion-item" role="listitem">
+              <button class="accordion-trigger open" aria-expanded="true" aria-controls="acc-body-1">
+                <span class="accordion-title">Sector Alignment</span>
+                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-body open" id="acc-body-1">
+                <div class="accordion-content">
+                  We focus on regulated financial services, enterprise software, and professional advisory businesses. These are sectors we understand from first-hand operational experience, where compliance creates sustainable competitive differentiation and where client relationships tend to be sticky by nature.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item" role="listitem">
+              <button class="accordion-trigger" aria-expanded="false" aria-controls="acc-body-2">
+                <span class="accordion-title">Management Quality</span>
+                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-body" id="acc-body-2">
+                <div class="accordion-content">
+                  A mediocre business with an exceptional operator will outperform an exceptional business with a mediocre one every time. We look for founders and management teams who demonstrate domain expertise, clear personal accountability, and the commercial honesty to acknowledge — and act on — where their business is weak.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item" role="listitem">
+              <button class="accordion-trigger" aria-expanded="false" aria-controls="acc-body-3">
+                <span class="accordion-title">Defensibility &amp; Moat</span>
+                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-body" id="acc-body-3">
+                <div class="accordion-content">
+                  We prioritise businesses that are structurally difficult to replicate — through licensing requirements, deep customer integration, proprietary process, or relationship capital that takes years to develop. We have no interest in businesses that can be undercut by a well-funded competitor in twelve months.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item" role="listitem">
+              <button class="accordion-trigger" aria-expanded="false" aria-controls="acc-body-4">
+                <span class="accordion-title">Stage &amp; Structure</span>
+                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-body" id="acc-body-4">
+                <div class="accordion-content">
+                  We engage primarily at the growth stage — where a business has proven its core model but requires capital, structure, and operational support to scale responsibly. We avoid early-stage venture risk and late-stage buyout premiums. Our ideal entry point is where our non-financial contributions are highest.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item" role="listitem">
+              <button class="accordion-trigger" aria-expanded="false" aria-controls="acc-body-5">
+                <span class="accordion-title">Geographic Fit</span>
+                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+              <div class="accordion-body" id="acc-body-5">
+                <div class="accordion-content">
+                  Each holding must have a credible international dimension — whether through existing multi-jurisdiction operations or a clear strategic pathway to cross-border expansion. Our network spans Gibraltar, the UK, Hong Kong, Canada, the UAE and the United States, and we prioritise opportunities where that footprint creates tangible leverage.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA SECTION ────────────────────────────────────────────── -->
+  <section class="cta-section" role="complementary" aria-label="Portfolio enquiry">
+    <div class="container cta-inner">
+      <span class="cta-label reveal">Selective by Design</span>
+      <h2 class="cta-heading reveal reveal-delay-1">We're selective.<br>Become a Portfolio Company.</h2>
+      <p class="cta-sub reveal reveal-delay-2">
+        If you lead a business in regulated financial services, enterprise software, or professional advisory — and you are looking for a long-term capital partner with operational depth — we would like to hear from you.
+      </p>
+      <div class="cta-btns reveal reveal-delay-3">
+        <a href="index.html#contact" class="btn btn-gold">
+          Make an Introduction
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="services.html" class="btn btn-ghost-white">
+          Our Services
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="36" height="36" rx="6" fill="#3B7A5E"/>
+              <path d="M6 10 L11.5 26 L18 15 L24.5 26 L30 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <span class="footer-logo-text">Westmereglobal</span>
+          </div>
+          <p class="footer-tagline">Privately held. Permanently committed. Building exceptional businesses across global markets.</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="about.html">Our Story</a>
+            <a href="services.html">Our Services</a>
+            <a href="clients.html" aria-current="page">Our Clients</a>
+            <a href="careers.html">Careers</a>
+            <a href="index.html#contact">Contact</a>
+          </nav>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Portfolio</div>
+          <nav class="footer-links" aria-label="Portfolio links">
+            <a href="https://www.ccyfx.com" target="_blank" rel="noopener noreferrer">CCYFX</a>
+            <a href="https://www.cspsoftware.com" target="_blank" rel="noopener noreferrer">CSP Software</a>
+            <a href="https://www.hpt.group" target="_blank" rel="noopener noreferrer">HPT Group</a>
+            <li><span style="font-size:13px;font-weight:300;color:rgba(255,255,255,.5);">R&amp;D Tax Credit</span></li>
+          </nav>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Legal</div>
+          <nav class="footer-links" aria-label="Legal links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="cookies.html">Cookie Policy</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; 2026 Westmereglobal Limited. All rights reserved.
+        </p>
+        <p class="footer-legal">
+          Registered Office: Unit G02, Eurocity, Europort Avenue, Gibraltar GX11 1AA &middot; westmere.global<br>
+This website is for informational purposes only and does not constitute an offer or invitation to invest.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── PRELOADER ─────────────────────────────────────────────── */
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        document.getElementById('preloader').classList.add('done');
+        // Trigger initial reveals after preloader
+        triggerReveal();
+      }, 1800);
+    });
+
+    /* ── SCROLL PROGRESS ────────────────────────────────────────── */
+    var progressBar = document.getElementById('scroll-progress');
+    function updateProgress() {
+      var scrollTop = window.scrollY || document.documentElement.scrollTop;
+      var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + '%';
+    }
+
+    /* ── NAV SCROLL ─────────────────────────────────────────────── */
+    var nav = document.getElementById('mainNav');
+    var backTop = document.getElementById('backTop');
+    function onScroll() {
+      var scrollY = window.scrollY;
+      // Nav
+      if (scrollY > 60) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+      // Back to top
+      if (scrollY > 400) {
+        backTop.classList.add('visible');
+      } else {
+        backTop.classList.remove('visible');
+      }
+      // Progress
+      updateProgress();
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* ── BACK TO TOP ─────────────────────────────────────────────── */
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ── MOBILE NAV ─────────────────────────────────────────────── */
+    var hamburger = document.getElementById('hamburger');
+    var overlay = document.getElementById('navOverlay');
+    var isOpen = false;
+
+    function openNav() {
+      isOpen = true;
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', 'Close navigation menu');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeNav() {
+      isOpen = false;
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open navigation menu');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', function () {
+      if (isOpen) closeNav(); else openNav();
+    });
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay || e.target.tagName === 'A') closeNav();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) closeNav();
+    });
+
+    /* ── SCROLL REVEAL ───────────────────────────────────────────── */
+    var revealEls = document.querySelectorAll('.reveal');
+
+    function triggerReveal() {
+      var windowBottom = window.scrollY + window.innerHeight;
+      revealEls.forEach(function (el) {
+        if (!el.classList.contains('revealed')) {
+          var elTop = el.getBoundingClientRect().top + window.scrollY;
+          if (elTop < windowBottom - 60) {
+            el.classList.add('revealed');
+          }
+        }
+      });
+    }
+
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+
+    revealEls.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+
+    /* ── ACCORDION ───────────────────────────────────────────────── */
+    var accordionTriggers = document.querySelectorAll('.accordion-trigger');
+
+    accordionTriggers.forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        var bodyId = trigger.getAttribute('aria-controls');
+        var body = document.getElementById(bodyId);
+        var isCurrentlyOpen = trigger.classList.contains('open');
+
+        // Close all
+        accordionTriggers.forEach(function (t) {
+          var bId = t.getAttribute('aria-controls');
+          var b = document.getElementById(bId);
+          t.classList.remove('open');
+          t.setAttribute('aria-expanded', 'false');
+          b.classList.remove('open');
+        });
+
+        // Open clicked one if it was closed
+        if (!isCurrentlyOpen) {
+          trigger.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+          body.classList.add('open');
+        }
+      });
+    });
+  </script>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" role="region" aria-label="Cookie consent" style="position:fixed;bottom:0;left:0;right:0;background:#1A3D30;color:rgba(255,255,255,.85);padding:18px 48px;display:none;align-items:center;justify-content:space-between;gap:24px;z-index:9999;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap;">
+  <p style="font-size:.8rem;font-weight:300;line-height:1.6;flex:1;min-width:260px;margin:0;">We use cookies to understand how visitors use our website. By clicking <strong>Accept</strong> you consent to our use of analytics cookies. <a href="cookies.html" style="color:#B8975A;text-decoration:underline;text-underline-offset:3px;">Cookie Policy</a> &middot; <a href="privacy.html" style="color:#B8975A;text-decoration:underline;text-underline-offset:3px;">Privacy Policy</a></p>
+  <div style="display:flex;gap:12px;flex-shrink:0;">
+    <button id="cookie-decline" style="padding:9px 22px;border-radius:4px;font-size:.78rem;font-weight:400;cursor:pointer;background:transparent;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.25);">Decline</button>
+    <button id="cookie-accept" style="padding:9px 22px;border-radius:4px;font-size:.78rem;font-weight:400;cursor:pointer;background:#B8975A;color:#fff;border:none;">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  if(!localStorage.getItem('wg_cookie_consent')){
+    document.getElementById('cookie-banner').style.display='flex';
+  }
+  document.getElementById('cookie-accept').addEventListener('click',function(){
+    localStorage.setItem('wg_cookie_consent','accepted');
+    document.getElementById('cookie-banner').style.display='none';
+  });
+  document.getElementById('cookie-decline').addEventListener('click',function(){
+    localStorage.setItem('wg_cookie_consent','declined');
+    document.getElementById('cookie-banner').style.display='none';
+  });
+}());
+</script>
+
+</body>
+</html>

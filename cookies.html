@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Policy — Westmereglobal</title>
+  <meta name="description" content="Cookie Policy for Westmereglobal Limited. What cookies we use and how to manage them." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#FAFAF7;--bg2:#F2EDE4;--bg3:#E8E2D6;--text:#141820;--text2:#3D4358;
+      --muted:#7C8196;--green:#2A5C46;--green-lt:#3B7A5E;--green-dk:#1A3D30;
+      --gold:#B8975A;--rule:rgba(42,92,70,.1);
+      --serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
+      --radius:12px;--max-w:1200px;--nav-h:72px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:16px}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(250,250,247,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);z-index:900}
+    .nav-inner{max-width:var(--max-w);margin:0 auto;padding:0 48px;height:100%;display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{display:flex;align-items:center;gap:10px}
+    .nav-logo-mark{width:32px;height:32px;background:var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center}
+    .nav-logo-text{font-family:var(--serif);font-size:1.1rem;font-weight:500;color:var(--text);letter-spacing:.01em}
+    .nav-links{list-style:none;display:flex;gap:36px}
+    .nav-links a{font-size:.8rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--text2);transition:color .2s}
+    .nav-links a:hover{color:var(--green)}
+    .nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+    .nav-hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:all .25s}
+    .container{max-width:var(--max-w);margin:0 auto;padding:0 48px}
+    .legal-hero{padding:calc(var(--nav-h) + 72px) 0 56px;border-bottom:1px solid var(--rule)}
+    .legal-hero-label{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:16px}
+    .legal-hero-title{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4rem);font-weight:300;color:var(--text);line-height:1.15;margin-bottom:20px}
+    .legal-hero-title em{font-style:italic;color:var(--green)}
+    .legal-hero-meta{font-size:.78rem;color:var(--muted);font-weight:300}
+    .legal-body{padding:72px 0 96px}
+    .legal-layout{display:grid;grid-template-columns:220px 1fr;gap:80px;align-items:start}
+    .legal-toc{position:sticky;top:calc(var(--nav-h) + 32px)}
+    .legal-toc-title{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:16px}
+    .legal-toc ul{list-style:none}
+    .legal-toc li{margin-bottom:4px}
+    .legal-toc a{font-size:.8rem;color:var(--muted);font-weight:300;display:block;padding:6px 12px;border-left:2px solid transparent;transition:all .2s}
+    .legal-toc a:hover{color:var(--green);border-color:var(--green)}
+    .legal-content section{margin-bottom:56px}
+    .legal-content h2{font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--text);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+    .legal-content h3{font-size:.9rem;font-weight:500;color:var(--text);margin:24px 0 10px;letter-spacing:.02em}
+    .legal-content p{font-size:.87rem;color:var(--text2);line-height:1.8;margin-bottom:14px;font-weight:300}
+    .legal-content ul{margin:12px 0 20px 20px}
+    .legal-content ul li{font-size:.87rem;color:var(--text2);line-height:1.8;margin-bottom:6px;font-weight:300}
+    .legal-content a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+    .legal-highlight{background:var(--bg2);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:20px}
+    .legal-highlight p{margin-bottom:0}
+    /* Cookie table */
+    .cookie-table{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:.82rem}
+    .cookie-table th{text-align:left;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--muted);padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--bg3)}
+    .cookie-table td{padding:12px 14px;border-bottom:1px solid var(--rule);color:var(--text2);font-weight:300;line-height:1.6;vertical-align:top}
+    .cookie-table tr:last-child td{border-bottom:none}
+    .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.68rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+    .badge-essential{background:rgba(42,92,70,.1);color:var(--green)}
+    .badge-analytics{background:rgba(184,151,90,.12);color:var(--gold)}
+    /* Manage prefs */
+    .pref-box{background:var(--bg2);border-radius:12px;padding:28px;margin-top:20px}
+    .pref-box h3{margin-top:0;margin-bottom:16px}
+    .pref-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--bg3)}
+    .pref-row:last-child{border-bottom:none}
+    .pref-label{font-size:.85rem;color:var(--text);font-weight:400}
+    .pref-desc{font-size:.78rem;color:var(--muted);font-weight:300;margin-top:4px}
+    .pref-btn{padding:8px 20px;border-radius:4px;font-size:.75rem;font-weight:400;cursor:pointer;transition:all .2s;white-space:nowrap}
+    .pref-btn-save{background:var(--green);color:#fff;border:none}
+    .pref-btn-save:hover{background:var(--green-lt)}
+    .pref-btn-decline{background:transparent;color:var(--muted);border:1px solid var(--bg3)}
+    .pref-btn-decline:hover{border-color:var(--muted);color:var(--text2)}
+    .toggle{position:relative;display:inline-block;width:44px;height:24px}
+    .toggle input{opacity:0;width:0;height:0}
+    .toggle-slider{position:absolute;inset:0;background:var(--bg3);border-radius:24px;cursor:pointer;transition:background .2s}
+    .toggle-slider::before{content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:transform .2s}
+    .toggle input:checked+.toggle-slider{background:var(--green)}
+    .toggle input:checked+.toggle-slider::before{transform:translateX(20px)}
+    .toggle input:disabled+.toggle-slider{opacity:.6;cursor:not-allowed}
+    .footer{background:var(--green-dk);color:rgba(255,255,255,.7);padding:72px 0 40px}
+    .footer-top{display:grid;grid-template-columns:280px 1fr 1fr 1fr;gap:48px;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+    .footer-logo-mark{width:32px;height:32px;background:rgba(255,255,255,.15);border-radius:6px;display:flex;align-items:center;justify-content:center}
+    .footer-logo-text{font-family:var(--serif);font-size:1.1rem;color:rgba(255,255,255,.9);font-weight:400}
+    .footer-tagline{font-size:.78rem;color:rgba(255,255,255,.4);font-weight:300;line-height:1.6}
+    .footer-col-title{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:500;margin-bottom:16px}
+    .footer-links{list-style:none}
+    .footer-links li{margin-bottom:8px}
+    .footer-links a{font-size:.82rem;color:rgba(255,255,255,.55);font-weight:300;transition:color .2s}
+    .footer-links a:hover{color:rgba(255,255,255,.9)}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
+    .footer-copy{font-size:.72rem;color:rgba(255,255,255,.35);font-weight:300;line-height:1.8}
+    .footer-legal{font-size:.72rem;color:rgba(255,255,255,.3);font-weight:300;line-height:1.8;text-align:right;max-width:500px}
+    #cookie-banner{position:fixed;bottom:0;left:0;right:0;background:var(--green-dk);color:rgba(255,255,255,.85);padding:18px 48px;display:none;align-items:center;justify-content:space-between;gap:24px;z-index:9999;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+    #cookie-banner p{font-size:.8rem;font-weight:300;line-height:1.6;flex:1;min-width:260px}
+    #cookie-banner a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+    .cookie-actions{display:flex;gap:12px;flex-shrink:0}
+    .cookie-btn{padding:9px 22px;border-radius:4px;font-size:.78rem;font-weight:400;letter-spacing:.06em;cursor:pointer;border:none;transition:all .2s}
+    .cookie-btn-accept{background:var(--gold);color:#fff}
+    .cookie-btn-accept:hover{background:#c9a466}
+    .cookie-btn-decline{background:transparent;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.2)}
+    .cookie-btn-decline:hover{color:rgba(255,255,255,.9);border-color:rgba(255,255,255,.5)}
+    @media(max-width:900px){
+      .nav-inner{padding:0 24px}.nav-links{display:none}.nav-hamburger{display:flex}
+      .container{padding:0 24px}.legal-layout{grid-template-columns:1fr}.legal-toc{display:none}
+      .footer-top{grid-template-columns:1fr 1fr}.footer-bottom{flex-direction:column}.footer-legal{text-align:left}
+      #cookie-banner{padding:18px 24px}
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Westmereglobal Home">
+        <div class="nav-logo-mark">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M2 4L5.5 14L9 7L12.5 14L16 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="nav-logo-text">Westmereglobal</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="services.html">Our Services</a></li>
+        <li><a href="clients.html">Our Clients</a></li>
+        <li><a href="careers.html">Careers</a></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="legal-hero">
+    <div class="container">
+      <div class="legal-hero-label">Legal</div>
+      <h1 class="legal-hero-title">Cookie <em>Policy</em></h1>
+      <div class="legal-hero-meta">Westmereglobal Limited &middot; Last updated: April 2026</div>
+    </div>
+  </div>
+
+  <div class="legal-body">
+    <div class="container">
+      <div class="legal-layout">
+
+        <aside class="legal-toc">
+          <div class="legal-toc-title">Contents</div>
+          <ul>
+            <li><a href="#what-are-cookies">1. What Are Cookies</a></li>
+            <li><a href="#how-we-use">2. How We Use Cookies</a></li>
+            <li><a href="#types">3. Types of Cookies</a></li>
+            <li><a href="#third-party">4. Third-Party Cookies</a></li>
+            <li><a href="#manage">5. Managing Preferences</a></li>
+            <li><a href="#browser">6. Browser Controls</a></li>
+            <li><a href="#changes">7. Changes to This Policy</a></li>
+            <li><a href="#contact">8. Contact</a></li>
+          </ul>
+        </aside>
+
+        <div class="legal-content">
+
+          <div class="legal-highlight">
+            <p>This Cookie Policy explains how Westmereglobal Limited uses cookies and similar technologies on this website. You can manage your preferences at any time using the controls below.</p>
+          </div>
+
+          <section id="what-are-cookies">
+            <h2>1. What Are Cookies</h2>
+            <p>Cookies are small text files placed on your device when you visit a website. They allow the website to recognise your device on subsequent visits and store certain information about your preferences or activity.</p>
+            <p>Cookies are widely used to make websites function more efficiently and to provide reporting information to website operators.</p>
+          </section>
+
+          <section id="how-we-use">
+            <h2>2. How We Use Cookies</h2>
+            <p>We use cookies to:</p>
+            <ul>
+              <li>Remember your cookie consent preferences so we do not ask you again on every visit</li>
+              <li>Understand how visitors navigate and use our website (analytics, only where you have consented)</li>
+              <li>Ensure the website functions correctly across sessions</li>
+            </ul>
+            <p>We do not use cookies for advertising, remarketing, or profiling purposes.</p>
+          </section>
+
+          <section id="types">
+            <h2>3. Types of Cookies We Use</h2>
+
+            <table class="cookie-table">
+              <thead>
+                <tr>
+                  <th>Cookie</th>
+                  <th>Type</th>
+                  <th>Purpose</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>wg_cookie_consent</code></td>
+                  <td><span class="badge badge-essential">Essential</span></td>
+                  <td>Stores your cookie consent choice (accepted or declined) so we do not show the banner on every visit.</td>
+                  <td>1 year</td>
+                </tr>
+                <tr>
+                  <td>Analytics cookies</td>
+                  <td><span class="badge badge-analytics">Analytics</span></td>
+                  <td>Where you have given consent, we may use analytics tools to understand how visitors use our website — which pages are visited, how long visitors stay, and how they navigate. This data is aggregated and anonymised.</td>
+                  <td>Up to 26 months</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3>Essential Cookies</h3>
+            <p>Essential cookies are necessary for the website to function. They do not require your consent and cannot be disabled. They do not store any personally identifiable information.</p>
+
+            <h3>Analytics Cookies</h3>
+            <p>Analytics cookies help us understand how visitors interact with our website. All data collected is aggregated and does not identify individual users. These cookies are only set if you have given your consent via the cookie banner.</p>
+          </section>
+
+          <section id="third-party">
+            <h2>4. Third-Party Cookies</h2>
+            <p>Where analytics cookies are enabled, data may be processed by third-party services (such as Google Analytics). These services have their own privacy policies and may transfer data to servers outside the UK or EEA. We ensure any such services are bound by appropriate data processing agreements.</p>
+            <p>We do not permit third-party advertising or tracking cookies on this website.</p>
+          </section>
+
+          <section id="manage">
+            <h2>5. Managing Your Preferences</h2>
+            <p>You can update your cookie preferences at any time using the controls below. Your selection will be saved and applied immediately.</p>
+
+            <div class="pref-box">
+              <h3>Cookie Preferences</h3>
+              <div class="pref-row">
+                <div>
+                  <div class="pref-label">Essential Cookies</div>
+                  <div class="pref-desc">Required for the website to function. Cannot be disabled.</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" checked disabled />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="pref-row">
+                <div>
+                  <div class="pref-label">Analytics Cookies</div>
+                  <div class="pref-desc">Help us understand how visitors use our website. All data is anonymised.</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" id="analytics-toggle" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div style="margin-top:20px;display:flex;gap:12px;">
+                <button class="pref-btn pref-btn-save" id="save-prefs">Save Preferences</button>
+                <button class="pref-btn pref-btn-decline" id="decline-all">Decline All</button>
+              </div>
+              <p id="pref-saved" style="margin-top:12px;font-size:.78rem;color:var(--green);display:none;">Your preferences have been saved.</p>
+            </div>
+          </section>
+
+          <section id="browser">
+            <h2>6. Browser Controls</h2>
+            <p>You can also manage cookies directly through your browser settings. Most browsers allow you to:</p>
+            <ul>
+              <li>View what cookies are stored and delete them individually</li>
+              <li>Block cookies from specific websites</li>
+              <li>Block all cookies from being set</li>
+              <li>Delete all cookies when you close your browser</li>
+            </ul>
+            <p>Please note that blocking all cookies may affect the functionality of this and other websites. Browser settings vary — consult your browser's help documentation for guidance.</p>
+          </section>
+
+          <section id="changes">
+            <h2>7. Changes to This Policy</h2>
+            <p>We may update this Cookie Policy from time to time to reflect changes in technology, regulation, or our use of cookies. Any changes will be posted on this page with an updated date. We recommend reviewing this page periodically.</p>
+          </section>
+
+          <section id="contact">
+            <h2>8. Contact</h2>
+            <p>If you have questions about our use of cookies, please contact us at:</p>
+            <p><strong>Westmereglobal Limited</strong><br>
+            Unit G02, Eurocity, Europort Avenue<br>
+            Gibraltar GX11 1AA<br>
+            Website: westmere.global</p>
+            <p>You may also refer to our <a href="privacy.html">Privacy Policy</a> for full details of how we handle personal data.</p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">
+            <div class="footer-logo-mark">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M2 4L5.5 14L9 7L12.5 14L16 4" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="footer-logo-text">Westmereglobal</span>
+          </div>
+          <div class="footer-tagline">Patient Capital. Permanent Horizon.</div>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="clients.html">Our Clients</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Portfolio</div>
+          <ul class="footer-links">
+            <li><a href="https://ccyfx.com" target="_blank" rel="noopener">CCYFX</a></li>
+            <li><a href="https://cspsoftware.com" target="_blank" rel="noopener">CSP Software</a></li>
+            <li><a href="https://hpt.group" target="_blank" rel="noopener">HPT Group</a></li>
+            <li><span style="font-size:13px;font-weight:300;color:rgba(255,255,255,.5);">R&amp;D Tax Credit</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal</div>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">&copy; 2026 Westmereglobal Limited. All rights reserved.</div>
+        <div class="footer-legal">
+          Registered Office: Unit G02, Eurocity, Europort Avenue, Gibraltar GX11 1AA &middot; westmere.global<br>
+          This website is for informational purposes only and does not constitute an offer or invitation to invest.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" role="region" aria-label="Cookie consent">
+    <p>We use cookies to understand how visitors use our website. By clicking <strong>Accept</strong> you consent to our use of analytics cookies. <a href="cookies.html">Cookie Policy</a> &middot; <a href="privacy.html">Privacy Policy</a></p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-btn-decline" id="cookie-decline">Decline</button>
+      <button class="cookie-btn cookie-btn-accept" id="cookie-accept">Accept</button>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+    (function(){
+      var consent = localStorage.getItem('wg_cookie_consent');
+      if(!consent){
+        document.getElementById('cookie-banner').style.display='flex';
+      }
+      var toggle = document.getElementById('analytics-toggle');
+      if(toggle) toggle.checked = (consent === 'accepted');
+
+      document.getElementById('cookie-accept').addEventListener('click',function(){
+        localStorage.setItem('wg_cookie_consent','accepted');
+        document.getElementById('cookie-banner').style.display='none';
+        if(toggle) toggle.checked = true;
+      });
+      document.getElementById('cookie-decline').addEventListener('click',function(){
+        localStorage.setItem('wg_cookie_consent','declined');
+        document.getElementById('cookie-banner').style.display='none';
+        if(toggle) toggle.checked = false;
+      });
+
+      var saveBtn = document.getElementById('save-prefs');
+      var declineBtn = document.getElementById('decline-all');
+      var savedMsg = document.getElementById('pref-saved');
+
+      if(saveBtn){
+        saveBtn.addEventListener('click',function(){
+          var val = toggle && toggle.checked ? 'accepted' : 'declined';
+          localStorage.setItem('wg_cookie_consent', val);
+          document.getElementById('cookie-banner').style.display='none';
+          savedMsg.style.display='block';
+          setTimeout(function(){ savedMsg.style.display='none'; }, 3000);
+        });
+      }
+      if(declineBtn){
+        declineBtn.addEventListener('click',function(){
+          localStorage.setItem('wg_cookie_consent','declined');
+          if(toggle) toggle.checked=false;
+          document.getElementById('cookie-banner').style.display='none';
+          savedMsg.style.display='block';
+          setTimeout(function(){ savedMsg.style.display='none'; }, 3000);
+        });
+      }
+    }());
+  </script>
+
+</body>
+</html>

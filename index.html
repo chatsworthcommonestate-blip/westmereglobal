@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Westmereglobal — Private Investment Office</title>
+<meta name="description" content="Westmereglobal is a private investment office based in Gibraltar. Patient capital, permanent horizon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+:root {
+  --bg:       #FAFAF7;
+  --bg2:      #F2EDE4;
+  --bg3:      #E8E2D6;
+  --text:     #141820;
+  --text2:    #3D4358;
+  --muted:    #7C8196;
+  --green:    #2A5C46;
+  --green-lt: #3B7A5E;
+  --green-dk: #1A3D30;
+  --gold:     #B8975A;
+  --gold-lt:  #D4AE72;
+  --gold-dk:  #8A6E38;
+  --rule:     rgba(42,92,70,.1);
+  --serif:    'Cormorant Garamond', Georgia, serif;
+  --sans:     'Inter', system-ui, sans-serif;
+  --shadow-sm: 0 4px 24px rgba(0,0,0,.06);
+  --shadow-md: 0 12px 48px rgba(0,0,0,.10);
+  --radius:   6px;
+  --trans:    0.3s ease;
+  --trans-slide: 0.45s cubic-bezier(.77,0,.18,1);
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 72px;
+}
+
+section { position: relative; }
+
+/* Section label */
+.section-label {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+/* Green italic emphasis */
+.em-green { font-style: italic; color: var(--green); }
+.em-gold  { color: var(--gold); }
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* =========================================================
+   PRELOADER
+   ========================================================= */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #FAFAF7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+.preloader-logo {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: .35em;
+  color: var(--green);
+  text-transform: uppercase;
+}
+.preloader-bar-wrap {
+  width: 180px;
+  height: 1px;
+  background: var(--rule);
+  overflow: hidden;
+  border-radius: 1px;
+}
+.preloader-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  animation: loadBar 1.6s ease forwards;
+}
+@keyframes loadBar {
+  0%   { width: 0%; }
+  60%  { width: 70%; }
+  100% { width: 100%; }
+}
+
+/* =========================================================
+   SCROLL PROGRESS BAR
+   ========================================================= */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+  z-index: 9998;
+  transition: width 0.1s linear;
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  padding: 22px 0;
+  transition: background var(--trans), box-shadow var(--trans), padding var(--trans);
+}
+#navbar.scrolled {
+  background: rgba(250,250,247,.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--rule), 0 4px 24px rgba(0,0,0,.04);
+  padding: 14px 0;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-logo-mark {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.nav-logo-text {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  color: var(--text);
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.nav-links a {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text2);
+  position: relative;
+  transition: color var(--trans);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--green);
+  transition: width var(--trans);
+}
+.nav-links a:hover { color: var(--green); }
+.nav-links a:hover::after { width: 100%; }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--text);
+  transition: var(--trans-slide);
+  transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile overlay */
+#mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--trans-slide), visibility var(--trans-slide);
+}
+#mobile-menu.open {
+  opacity: 1;
+  visibility: visible;
+}
+#mobile-menu a {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--text);
+  transition: color var(--trans);
+}
+#mobile-menu a:hover { color: var(--green); }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+#hero {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 100px;
+  overflow: hidden;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 60px;
+  padding: 80px 0 60px;
+}
+.hero-eyebrow {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+.hero-headline {
+  font-family: var(--serif);
+  font-size: clamp(52px, 7vw, 92px);
+  font-weight: 300;
+  line-height: 1.07;
+  color: var(--text);
+  margin-bottom: 28px;
+  max-width: 680px;
+}
+.hero-sub {
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text2);
+  max-width: 500px;
+  margin-bottom: 44px;
+}
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 30px;
+  background: var(--green);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: background var(--trans), box-shadow var(--trans), transform var(--trans);
+}
+.btn-primary:hover {
+  background: var(--green-lt);
+  box-shadow: 0 8px 32px rgba(42,92,70,.25);
+  transform: translateY(-1px);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border: 1.5px solid var(--green);
+  color: var(--green);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: background var(--trans), color var(--trans), transform var(--trans);
+}
+.btn-ghost:hover {
+  background: var(--green);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.hero-deco {
+  flex-shrink: 0;
+  width: 460px;
+  max-width: 40vw;
+}
+.hero-stats-strip {
+  border-top: 1px solid var(--rule);
+  padding: 32px 0;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.hero-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.hero-stat + .hero-stat::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 36px;
+  background: var(--rule);
+}
+.hero-stat-num {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--green);
+}
+.hero-stat-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* =========================================================
+   MARQUEE
+   ========================================================= */
+#marquee {
+  background: var(--bg2);
+  padding: 20px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 0 40px;
+  white-space: nowrap;
+}
+.marquee-item span {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.marquee-item .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* =========================================================
+   ABOUT SECTION
+   ========================================================= */
+#about {
+  background: #fff;
+  padding: 120px 0;
+}
+.about-heading {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 48px;
+  max-width: 620px;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 80px;
+  align-items: start;
+}
+.about-text p {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--text2);
+  margin-bottom: 24px;
+}
+.about-text p:last-child { margin-bottom: 0; }
+.about-blockquote {
+  margin-top: 40px;
+  padding-left: 24px;
+  border-left: 3px solid var(--gold);
+}
+.about-blockquote p {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--gold-dk);
+  margin-bottom: 12px !important;
+}
+.about-blockquote cite {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-style: normal;
+}
+.about-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.about-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 28px 28px 24px;
+  border-top: 3px solid var(--green);
+  transition: box-shadow var(--trans), transform var(--trans);
+}
+.about-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.about-card-num {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.about-card-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.about-card-desc {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--text2);
+}
+
+/* About stats grid */
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  margin-top: 80px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.about-stats-cell {
+  background: var(--bg2);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.about-stats-cell .num {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 300;
+  color: var(--green);
+  line-height: 1;
+}
+.about-stats-cell .lbl {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* =========================================================
+   NUMBERS SECTION (DARK)
+   ========================================================= */
+#numbers {
+  background: var(--green-dk);
+  padding: 100px 0;
+}
+.numbers-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,.08);
+}
+.numbers-cell {
+  padding: 56px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--green-dk);
+  transition: background var(--trans);
+}
+.numbers-cell:hover { background: rgba(255,255,255,.04); }
+.numbers-cell-num {
+  font-family: var(--serif);
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1;
+}
+.numbers-cell-gold {
+  color: var(--gold-lt);
+}
+.numbers-cell-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.45);
+}
+.numbers-cell-desc {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255,255,255,.55);
+  margin-top: 4px;
+}
+
+/* =========================================================
+   PORTFOLIO SECTION
+   ========================================================= */
+#portfolio {
+  background: var(--bg2);
+  padding: 120px 0;
+}
+.portfolio-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 64px;
+}
+.portfolio-heading {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text);
+}
+.portfolio-intro {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text2);
+}
+.portfolio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.portfolio-row {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 36px 40px;
+  display: grid;
+  grid-template-columns: 240px 1fr auto;
+  align-items: center;
+  gap: 40px;
+  transition: box-shadow var(--trans), transform var(--trans);
+  border-left: 3px solid transparent;
+}
+.portfolio-row:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-left-color: var(--green);
+}
+.portfolio-row-left { display: flex; flex-direction: column; gap: 8px; }
+.portfolio-company {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text);
+  transition: color var(--trans);
+}
+.portfolio-row:hover .portfolio-company { color: var(--green); }
+.portfolio-sector {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  background: rgba(42,92,70,.08);
+  color: var(--green);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  border-radius: 20px;
+  width: fit-content;
+}
+.portfolio-row-center {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text2);
+}
+.portfolio-row-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+.badge-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: rgba(42,92,70,.1);
+  color: var(--green);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: 20px;
+}
+.badge-active::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+.badge-divested {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: rgba(184,151,90,.1);
+  color: var(--gold-dk);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: 20px;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .6; transform: scale(.8); }
+}
+.portfolio-link {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--green);
+  letter-spacing: .08em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap var(--trans);
+}
+.portfolio-link:hover { gap: 10px; }
+.portfolio-link-arrow { font-size: 14px; }
+
+/* =========================================================
+   MANDATE SECTION
+   ========================================================= */
+#mandate {
+  background: #fff;
+  padding: 120px 0;
+}
+.mandate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: start;
+}
+.mandate-heading {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+.mandate-text {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text2);
+  margin-bottom: 16px;
+}
+
+/* Accordion */
+.accordion-list { display: flex; flex-direction: column; gap: 0; }
+.accordion-item {
+  border-bottom: 1px solid var(--rule);
+}
+.accordion-item:first-child { border-top: 1px solid var(--rule); }
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: none;
+  transition: color var(--trans);
+}
+.accordion-trigger:hover { color: var(--green); }
+.accordion-trigger.active { color: var(--green); }
+.accordion-icon {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--green);
+  flex-shrink: 0;
+  transition: transform var(--trans), background var(--trans);
+  line-height: 1;
+}
+.accordion-trigger.active .accordion-icon {
+  background: var(--green);
+  color: #fff;
+  transform: rotate(45deg);
+}
+.accordion-body {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height var(--trans-slide);
+}
+.accordion-body.open { max-height: 300px; }
+.accordion-content {
+  padding-bottom: 22px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text2);
+}
+
+/* =========================================================
+   TIMELINE
+   ========================================================= */
+#timeline {
+  background: var(--bg2);
+  padding: 120px 0;
+}
+.timeline-heading {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 72px;
+  max-width: 500px;
+}
+.timeline-track {
+  position: relative;
+  padding-left: 40px;
+}
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), var(--green-lt), var(--green));
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 56px;
+  padding-left: 28px;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -33px; top: 6px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 2px solid var(--green);
+  transition: background var(--trans), border-color var(--trans);
+}
+.timeline-item:hover::before {
+  background: var(--green);
+}
+.timeline-date {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.timeline-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.timeline-desc {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text2);
+}
+.timeline-badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: 20px;
+}
+.timeline-badge.green { background: rgba(42,92,70,.1); color: var(--green); }
+.timeline-badge.gold  { background: rgba(184,151,90,.1); color: var(--gold-dk); }
+
+/* =========================================================
+   PHILOSOPHY SECTION
+   ========================================================= */
+#philosophy {
+  background: #fff;
+  padding: 120px 0;
+  text-align: center;
+}
+.philosophy-quote {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gold-dk);
+  line-height: 1.5;
+  max-width: 720px;
+  margin: 0 auto 12px;
+}
+.philosophy-cite {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 72px;
+}
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  text-align: left;
+}
+.philosophy-card {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  border-top: 2px solid var(--green);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--trans), transform var(--trans);
+}
+.philosophy-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+.philosophy-card-icon {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--green);
+  margin-bottom: 14px;
+  opacity: .6;
+}
+.philosophy-card-title {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.philosophy-card-desc {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text2);
+}
+
+/* =========================================================
+   TEAM SECTION
+   ========================================================= */
+#team {
+  background: var(--bg2);
+  padding: 120px 0;
+}
+.team-heading {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--text);
+  margin-bottom: 56px;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+.team-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 44px 44px 40px;
+  transition: box-shadow var(--trans), transform var(--trans);
+  position: relative;
+  overflow: hidden;
+}
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+}
+.team-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+.team-initials {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(42,92,70,.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--green);
+  margin-bottom: 24px;
+}
+.team-name {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.team-title {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold-dk);
+  margin-bottom: 24px;
+}
+.team-bio {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text2);
+}
+.team-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.team-tag {
+  padding: 3px 10px;
+  background: rgba(42,92,70,.06);
+  color: var(--green);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: 20px;
+}
+
+/* =========================================================
+   CONTACT SECTION
+   ========================================================= */
+#contact {
+  background: var(--green);
+  padding: 120px 0;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: start;
+}
+.contact-section-label {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin-bottom: 20px;
+}
+.contact-heading {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.contact-sub {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255,255,255,.65);
+  margin-bottom: 48px;
+}
+.contact-details { display: flex; flex-direction: column; gap: 28px; }
+.contact-detail-item { display: flex; flex-direction: column; gap: 4px; }
+.contact-detail-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+.contact-detail-value {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255,255,255,.8);
+}
+
+/* Form */
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+}
+.form-control {
+  width: 100%;
+  padding: 13px 16px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--radius);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  transition: border-color var(--trans), background var(--trans);
+  outline: none;
+  -webkit-appearance: none;
+}
+.form-control::placeholder { color: rgba(255,255,255,.3); }
+.form-control:focus {
+  border-color: var(--gold-lt);
+  background: rgba(255,255,255,.12);
+}
+select.form-control option { background: var(--green-dk); color: #fff; }
+textarea.form-control { resize: vertical; min-height: 110px; }
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 36px;
+  background: var(--gold);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: background var(--trans), box-shadow var(--trans), transform var(--trans);
+  align-self: flex-start;
+}
+.btn-gold:hover {
+  background: var(--gold-lt);
+  box-shadow: 0 8px 32px rgba(184,151,90,.35);
+  transform: translateY(-1px);
+}
+
+/* Form success */
+.form-success {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 60px 40px;
+  text-align: center;
+}
+.form-success.visible { display: flex; }
+.success-check {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--gold-lt);
+}
+.form-success p {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: #fff;
+}
+.form-success small {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,.6);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer {
+  background: var(--green-dk);
+  padding: 72px 0 40px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 80px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  margin-bottom: 36px;
+}
+.footer-brand {}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.footer-logo-mark {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255,255,255,.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer-logo-text {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: .18em;
+  color: rgba(255,255,255,.85);
+  text-transform: uppercase;
+}
+.footer-tagline {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,.4);
+}
+.footer-col-title {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin-bottom: 20px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,.5);
+  transition: color var(--trans);
+}
+.footer-links a:hover { color: rgba(255,255,255,.85); }
+.footer-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.footer-copy {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255,255,255,.3);
+  line-height: 1.6;
+}
+.footer-legal {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255,255,255,.2);
+  text-align: right;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   BACK TO TOP
+   ========================================================= */
+#back-to-top {
+  position: fixed;
+  bottom: 36px;
+  right: 36px;
+  z-index: 500;
+  width: 44px;
+  height: 44px;
+  background: var(--green);
+  color: #fff;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--trans), visibility var(--trans), transform var(--trans), background var(--trans);
+  box-shadow: 0 4px 16px rgba(42,92,70,.3);
+}
+#back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+#back-to-top:hover { background: var(--green-lt); }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1100px) {
+  .container { padding: 0 48px; }
+  .philosophy-grid { grid-template-columns: repeat(3, 1fr); }
+  .numbers-inner { grid-template-columns: repeat(2, 1fr); }
+  .about-stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .container { padding: 0 32px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-deco { display: none; }
+  .hero-headline { font-size: clamp(40px, 8vw, 64px); }
+
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .portfolio-header { grid-template-columns: 1fr; gap: 24px; }
+  .portfolio-row { grid-template-columns: 1fr; gap: 16px; }
+  .portfolio-row-right { align-items: flex-start; }
+
+  .mandate-grid { grid-template-columns: 1fr; gap: 48px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 56px; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .team-grid { grid-template-columns: 1fr; }
+  .philosophy-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; }
+  .footer-legal { text-align: left; }
+}
+
+@media (max-width: 600px) {
+  .container { padding: 0 20px; }
+  #about, #portfolio, #mandate, #timeline, #philosophy, #team, #contact, footer {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  #numbers { padding: 72px 0; }
+  .numbers-inner { grid-template-columns: 1fr 1fr; }
+  .philosophy-grid { grid-template-columns: 1fr; }
+  .hero-stats-strip { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .hero-stat + .hero-stat::before { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     PRELOADER
+     ========================================================= -->
+<div id="preloader">
+  <div class="preloader-logo">Westmereglobal</div>
+  <div class="preloader-bar-wrap">
+    <div class="preloader-bar"></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     SCROLL PROGRESS
+     ========================================================= -->
+<div id="scroll-progress"></div>
+
+<!-- =========================================================
+     NAVIGATION
+     ========================================================= -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-mark">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 4L5.5 14L9 7L12.5 14L16 4" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">Westmereglobal</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#portfolio">Our Portfolio</a></li>
+        <li><a href="#team">Our People</a></li>
+        <li><a href="#contact">Make an Introduction</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <a href="#about" class="mobile-link">Our Story</a>
+  <a href="#portfolio" class="mobile-link">Our Portfolio</a>
+  <a href="#team" class="mobile-link">Our People</a>
+  <a href="#mandate" class="mobile-link">Our Mandate</a>
+  <a href="#contact" class="mobile-link">Make an Introduction</a>
+</div>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-eyebrow reveal">Private Investment Office &middot; Gibraltar &middot; Est. February 2022</p>
+        <h1 class="hero-headline reveal reveal-delay-1">
+          Patient Capital.<br>
+          <em class="em-green">Permanent</em><br>
+          Horizon.
+        </h1>
+        <p class="hero-sub reveal reveal-delay-2">
+          We are a privately held investment office focused on long-duration, founder-led businesses. We back exceptional operators in regulated financial services, enterprise technology, and professional advisory — and we stay close to what we own.
+        </p>
+        <div class="hero-ctas reveal reveal-delay-3">
+          <a href="#portfolio" class="btn-primary">
+            View Portfolio
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#contact" class="btn-ghost">Make an Introduction</a>
+        </div>
+      </div>
+      <div class="hero-deco" aria-label="Moorish Castle, Gibraltar" role="img">
+        <svg viewBox="0 0 460 540" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+          <!-- Background -->
+          <rect width="460" height="540" fill="#F2EDE4" rx="16"/>
+          <!-- Sky subtle gradient -->
+          <rect width="460" height="360" fill="#EDE7DA" rx="16"/>
+          <!-- Hill/rock base -->
+          <path d="M0 540 L0 390 Q40 360 90 370 Q130 350 160 365 L160 540 Z" fill="#3B7A5E" opacity="0.18"/>
+          <path d="M460 540 L460 395 Q420 362 370 375 Q340 358 310 370 L310 540 Z" fill="#3B7A5E" opacity="0.15"/>
+          <path d="M100 540 Q110 430 140 410 Q170 395 200 400 L200 540 Z" fill="#2A5C46" opacity="0.12"/>
+          <path d="M360 540 Q350 432 322 412 Q295 396 268 402 L268 540 Z" fill="#2A5C46" opacity="0.1"/>
+          <!-- Vegetation left -->
+          <ellipse cx="38" cy="420" rx="38" ry="52" fill="#3B7A5E" opacity="0.3"/>
+          <ellipse cx="75" cy="438" rx="28" ry="42" fill="#3B7A5E" opacity="0.24"/>
+          <ellipse cx="108" cy="448" rx="22" ry="34" fill="#3B7A5E" opacity="0.2"/>
+          <!-- Vegetation right -->
+          <ellipse cx="422" cy="415" rx="38" ry="52" fill="#3B7A5E" opacity="0.3"/>
+          <ellipse cx="385" cy="436" rx="28" ry="42" fill="#3B7A5E" opacity="0.24"/>
+          <ellipse cx="355" cy="446" rx="22" ry="34" fill="#3B7A5E" opacity="0.2"/>
+          <!-- Left curtain wall -->
+          <rect x="88" y="290" width="84" height="170" fill="#2A5C46"/>
+          <!-- Left crenellations -->
+          <rect x="84"  y="270" width="16" height="28" rx="2" fill="#2A5C46"/>
+          <rect x="106" y="270" width="16" height="28" rx="2" fill="#2A5C46"/>
+          <rect x="128" y="270" width="16" height="28" rx="2" fill="#2A5C46"/>
+          <rect x="150" y="270" width="16" height="28" rx="2" fill="#2A5C46"/>
+          <!-- Left wall window slit -->
+          <rect x="122" y="320" width="10" height="30" rx="5" fill="#F2EDE4" opacity="0.35"/>
+          <!-- Main tower -->
+          <rect x="172" y="130" width="116" height="330" fill="#2A5C46"/>
+          <!-- Tower crenellations -->
+          <rect x="167" y="104" width="20" height="34" rx="2" fill="#2A5C46"/>
+          <rect x="194" y="104" width="20" height="34" rx="2" fill="#2A5C46"/>
+          <rect x="221" y="104" width="20" height="34" rx="2" fill="#2A5C46"/>
+          <rect x="248" y="104" width="20" height="34" rx="2" fill="#2A5C46"/>
+          <rect x="275" y="104" width="20" height="34" rx="2" fill="#2A5C46"/>
+          <!-- Tower arch (main gate) -->
+          <path d="M205 310 Q230 278 255 310 L255 360 L205 360 Z" fill="#EDE7DA" opacity="0.45"/>
+          <!-- Tower arch window top -->
+          <rect x="218" y="185" width="24" height="44" rx="12 12 0 0" fill="#EDE7DA" opacity="0.3"/>
+          <!-- Tower horizontal stone lines -->
+          <line x1="172" y1="200" x2="288" y2="200" stroke="#EDE7DA" stroke-width="1" opacity="0.15"/>
+          <line x1="172" y1="250" x2="288" y2="250" stroke="#EDE7DA" stroke-width="1" opacity="0.15"/>
+          <!-- Right curtain wall -->
+          <rect x="288" y="290" width="84" height="170" fill="#2A5C46"/>
+          <!-- Right crenellations -->
+          <rect x="284" y="270" width="16" height="28" rx="2" fill="#2A5C46"/>
+          <rect x="306" y="270" width="16" height="28" rx="2" fill="#2A5C46"/>
+          <rect x="328" y="270" width="16" height="28" rx="2" fill="#2A5C46"/>
+          <rect x="350" y="270" width="16" height="28" rx="2" fill="#2A5C46"/>
+          <!-- Right wall window slit -->
+          <rect x="328" y="320" width="10" height="30" rx="5" fill="#F2EDE4" opacity="0.35"/>
+          <!-- Flagpole -->
+          <line x1="230" y1="104" x2="230" y2="54" stroke="#B8975A" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Flag body -->
+          <rect x="230" y="54" width="46" height="30" rx="1" fill="#B8975A"/>
+          <!-- Union Jack lines on flag -->
+          <line x1="230" y1="54" x2="276" y2="84" stroke="white" stroke-width="1.2" opacity="0.55"/>
+          <line x1="276" y1="54" x2="230" y2="84" stroke="white" stroke-width="1.2" opacity="0.55"/>
+          <line x1="253" y1="54" x2="253" y2="84" stroke="white" stroke-width="2" opacity="0.65"/>
+          <line x1="230" y1="69" x2="276" y2="69" stroke="white" stroke-width="2" opacity="0.65"/>
+          <!-- Ground -->
+          <rect x="0" y="460" width="460" height="80" fill="#3B7A5E" opacity="0.12"/>
+          <!-- Label -->
+          <text x="230" y="522" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#2A5C46" opacity="0.45" letter-spacing="2.5">MOORISH CASTLE · GIBRALTAR</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats-strip">
+    <div class="container" style="display:contents">
+      <div style="max-width:1280px;width:100%;margin:0 auto;padding:0 72px;display:flex;">
+        <div class="hero-stat reveal">
+          <span class="hero-stat-num">4</span>
+          <span class="hero-stat-label">Active Holdings</span>
+        </div>
+        <div class="hero-stat reveal reveal-delay-1">
+          <span class="hero-stat-num">6</span>
+          <span class="hero-stat-label">Jurisdictions</span>
+        </div>
+        <div class="hero-stat reveal reveal-delay-2">
+          <span class="hero-stat-num">7</span>
+          <span class="hero-stat-label">Legal Entities</span>
+        </div>
+        <div class="hero-stat reveal reveal-delay-3">
+          <span class="hero-stat-num">100%</span>
+          <span class="hero-stat-label">Privately Held</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     ABOUT
+     ========================================================= -->
+<section id="about">
+  <div class="container">
+    <span class="section-label reveal">About the Office</span>
+    <h2 class="about-heading reveal reveal-delay-1">
+      A private office built for the<br>
+      <em class="em-green">long game.</em>
+    </h2>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Westmereglobal is a privately held investment office founded and incorporated in Gibraltar in February 2022. We identify, acquire, and actively support businesses where we can add genuine strategic value.</p>
+        <p>Our approach is deliberately unhurried. We concentrate on a small number of companies, building relationships over years rather than quarters. We don't manage external capital, we don't answer to a fund cycle, and we don't trade the businesses we own.</p>
+        <p>Our current portfolio spans four active holdings across regulated financial services, enterprise software, and professional advisory — operating in six jurisdictions across Europe, Asia-Pacific, the Middle East, and the Americas.</p>
+
+        <div class="about-blockquote">
+          <p>"We have no mandate to deploy by a certain date, no redemptions to manage, and no board demanding a near-term exit. That is an extraordinary privilege — and a serious responsibility."</p>
+          <cite>William Hodgson, Managing Director</cite>
+        </div>
+      </div>
+
+      <div class="about-cards">
+        <div class="about-card reveal reveal-delay-1">
+          <div class="about-card-num">Feb 2022</div>
+          <div class="about-card-label">Date of Founding</div>
+          <div class="about-card-desc">Established as a private office to consolidate and grow strategic holdings across high-quality sectors.</div>
+        </div>
+        <div class="about-card reveal reveal-delay-2">
+          <div class="about-card-num">6</div>
+          <div class="about-card-label">Operating Jurisdictions</div>
+          <div class="about-card-desc">Gibraltar, United Kingdom, Hong Kong, United Arab Emirates, Canada, and the United States.</div>
+        </div>
+        <div class="about-card reveal reveal-delay-3">
+          <div class="about-card-num">100%</div>
+          <div class="about-card-label">Privately Held</div>
+          <div class="about-card-desc">No external limited partners. No fund cycle. No quarterly reporting obligations to outside investors.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-stats-grid reveal">
+      <div class="about-stats-cell">
+        <span class="num" data-target="4">0</span>
+        <span class="lbl">Active Holdings</span>
+      </div>
+      <div class="about-stats-cell">
+        <span class="num" data-target="6">0</span>
+        <span class="lbl">Jurisdictions</span>
+      </div>
+      <div class="about-stats-cell">
+        <span class="num" data-target="1">0</span>
+        <span class="lbl">Exit to Date</span>
+      </div>
+      <div class="about-stats-cell">
+        <span class="num" data-target="4">0</span>
+        <span class="lbl">Portfolio Companies (All-Time)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     NUMBERS (DARK)
+     ========================================================= -->
+<section id="numbers">
+  <div class="container">
+    <div class="numbers-inner">
+      <div class="numbers-cell reveal">
+        <span class="numbers-cell-num" data-target="6">0</span>
+        <span class="numbers-cell-label">Jurisdictions</span>
+        <span class="numbers-cell-desc">Operating across Gibraltar, UK, Hong Kong, UAE, Canada, and the United States.</span>
+      </div>
+      <div class="numbers-cell reveal reveal-delay-1">
+        <span class="numbers-cell-num numbers-cell-gold" data-target="5">0</span>
+        <span class="numbers-cell-label">Portfolio Companies</span>
+        <span class="numbers-cell-desc">Four active holdings and one successful divestment.</span>
+      </div>
+      <div class="numbers-cell reveal reveal-delay-2">
+        <span class="numbers-cell-num" style="font-size:clamp(36px,4vw,56px); padding-top:8px;">2023</span>
+        <span class="numbers-cell-label">First Exit</span>
+        <span class="numbers-cell-desc">Offshore Opulent was divested in July 2023, demonstrating disciplined capital recycling.</span>
+      </div>
+      <div class="numbers-cell reveal reveal-delay-3">
+        <span class="numbers-cell-num numbers-cell-gold">100%</span>
+        <span class="numbers-cell-label">Privately Held</span>
+        <span class="numbers-cell-desc">No outside limited partners. Total discretion over capital allocation and time horizon.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PORTFOLIO
+     ========================================================= -->
+<section id="portfolio">
+  <div class="container">
+    <div class="portfolio-header">
+      <div>
+        <span class="section-label reveal">Our Portfolio</span>
+        <h2 class="portfolio-heading reveal reveal-delay-1">
+          Concentrated. Considered.<br>
+          <em class="em-green">Long-term.</em>
+        </h2>
+      </div>
+      <p class="portfolio-intro reveal reveal-delay-2">We do not pursue breadth. Each holding represents a deliberate commitment — a business we understand, a team we trust, and a sector we believe in for the decade ahead.</p>
+    </div>
+
+    <div class="portfolio-list">
+
+      <div class="portfolio-row reveal">
+        <div class="portfolio-row-left">
+          <span class="portfolio-company">CCYFX</span>
+          <span class="portfolio-sector">Fintech &middot; Regulated Payments</span>
+        </div>
+        <div class="portfolio-row-center">
+          A regulated payments and FX business operating across multiple jurisdictions. CCYFX Pay Inc. is incorporated in British Columbia, Canada; CCYFX Limited is incorporated in Hong Kong. Focused on cross-border payments for businesses and individuals in underserved corridors.
+        </div>
+        <div class="portfolio-row-right">
+          <span class="badge-active">Active</span>
+          <a href="https://ccyfx.com" target="_blank" rel="noopener" class="portfolio-link">
+            ccyfx.com <span class="portfolio-link-arrow">&#8599;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="portfolio-row reveal reveal-delay-1">
+        <div class="portfolio-row-left">
+          <span class="portfolio-company">CSP Software</span>
+          <span class="portfolio-sector">Enterprise Software</span>
+        </div>
+        <div class="portfolio-row-center">
+          A specialist advisory and software group operating as Ravenstone Advisory FZC in Ajman, UAE. CSP Software serves compliance-intensive businesses and professional services firms with enterprise-grade tooling, advisory infrastructure, and B2B software solutions across the UK, UAE, and United States.
+        </div>
+        <div class="portfolio-row-right">
+          <span class="badge-active">Active</span>
+          <a href="https://cspsoftware.com" target="_blank" rel="noopener" class="portfolio-link">
+            cspsoftware.com <span class="portfolio-link-arrow">&#8599;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="portfolio-row reveal reveal-delay-2">
+        <div class="portfolio-row-left">
+          <span class="portfolio-company">HPT Group</span>
+          <span class="portfolio-sector">Professional Services</span>
+        </div>
+        <div class="portfolio-row-center">
+          An international offshore advisory and structuring firm operating through three entities: HPT Group Ltd (UK), HPT Group Limited (Hong Kong), and HPT Group LLC (Wyoming). HPT Group designs and implements compliant cross-border structures for entrepreneurs, founders, and fintech businesses — covering offshore formations, trusts, international banking, tax residency planning, fintech licensing, and deal structuring across 65+ jurisdictions.
+        </div>
+        <div class="portfolio-row-right">
+          <span class="badge-active">Active</span>
+          <a href="https://hpt.group" target="_blank" rel="noopener" class="portfolio-link">
+            hpt.group <span class="portfolio-link-arrow">&#8599;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="portfolio-row reveal reveal-delay-3">
+        <div class="portfolio-row-left">
+          <span class="portfolio-company">R&amp;D Tax Credit</span>
+          <span class="portfolio-sector">Tax Technology</span>
+        </div>
+        <div class="portfolio-row-center">
+          A Wyoming-based software company providing R&amp;D tax credit calculation, documentation and filing tools to Certified Public Accountants across the United States. Previously part of CSP Software's portfolio, now independently held by Westmereglobal. Acquired March 2026.
+        </div>
+        <div class="portfolio-row-right">
+          <span class="badge-active">Active</span>
+        </div>
+      </div>
+
+      <div class="portfolio-row reveal reveal-delay-4" style="opacity:.7;">
+        <div class="portfolio-row-left">
+          <span class="portfolio-company" style="color:var(--muted);">Offshore Opulent</span>
+          <span class="portfolio-sector" style="background:rgba(124,129,150,.08);color:var(--muted);">Offshore Formation &middot; Corporate Services</span>
+        </div>
+        <div class="portfolio-row-center" style="color:var(--muted);">
+          A former portfolio company in the luxury travel and offshore lifestyle space. Westmereglobal divested this holding in July 2023 as part of a portfolio realignment, concentrating resources on our core pillars of regulated finance and technology.
+        </div>
+        <div class="portfolio-row-right">
+          <span class="badge-divested">Divested July 2023</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     MANDATE
+     ========================================================= -->
+<section id="mandate">
+  <div class="container">
+    <div class="mandate-grid">
+      <div>
+        <span class="section-label reveal">Investment Mandate</span>
+        <h2 class="mandate-heading reveal reveal-delay-1">
+          Selective by design.<br>
+          <em class="em-green">Committed for life.</em>
+        </h2>
+        <p class="mandate-text reveal reveal-delay-2">We do not cast a wide net. Our mandate is deliberately narrow: a small number of exceptional businesses, owned deeply, held indefinitely. We look for companies with durable economics, operators who think like owners, and sectors where expertise compounds over time.</p>
+        <p class="mandate-text reveal reveal-delay-2">We bring more than capital. Our founders have direct operating experience in regulated financial services, compliance, and technology — and we deploy that knowledge actively within our portfolio companies.</p>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="accordion-list" id="accordion">
+
+          <div class="accordion-item">
+            <button class="accordion-trigger active" data-target="acc-1">
+              Sector Focus
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body open" id="acc-1">
+              <div class="accordion-content">
+                Regulated financial services (payments, FX, lending, custody), enterprise and compliance software, and professional advisory businesses with recurring revenue profiles and defensible client relationships. We avoid consumer businesses, real estate, and extractive industries.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" data-target="acc-2">
+              Geography
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" id="acc-2">
+              <div class="accordion-content">
+                Primarily UK, Gibraltar, Hong Kong, and the wider Commonwealth. We are comfortable with cross-border structures where regulatory arbitrage creates durable advantage. We currently operate or hold licences across six jurisdictions.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" data-target="acc-3">
+              Business Stage
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" id="acc-3">
+              <div class="accordion-content">
+                We prefer businesses with established revenue and at least one full operating cycle behind them. We are not a seed fund. We look for companies that have found their customers, proven their model, and are now ready to scale with the right partner alongside them.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" data-target="acc-4">
+              Our Commitment
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-body" id="acc-4">
+              <div class="accordion-content">
+                We commit to founders at the outset: we will not engineer an exit. We will not appoint a board that undermines your culture. We will not sell to a strategic buyer to capture a short-term premium. Our horizon is permanent — and so is our obligation to the businesses we back.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     TIMELINE
+     ========================================================= -->
+<section id="timeline">
+  <div class="container">
+    <span class="section-label reveal">Our History</span>
+    <h2 class="timeline-heading reveal reveal-delay-1">
+      A short history built on<br>
+      <em class="em-green">deliberate steps.</em>
+    </h2>
+
+    <div class="timeline-track">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">February 2022</div>
+        <div class="timeline-title">The Founding</div>
+        <div class="timeline-desc">William Hodgson and Gabriel Pincus establish Westmereglobal as a privately held principal investment office. The mandate is fixed from the outset: to identify, acquire, and permanently steward a small number of exceptional businesses — deploying patient capital where others deploy cycles, and measuring success in decades rather than quarters.</div>
+        <span class="timeline-badge green">Foundation</span>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-date">July 2023</div>
+        <div class="timeline-title">First Realised Exit — Offshore Opulent</div>
+        <div class="timeline-desc">Westmereglobal completes the strategic divestment of Offshore Opulent, a specialist offshore company formation and corporate services consultancy. The exit — the firm's first realised return — validates the origination and value-creation approach, and confirms an operating principle: capital is redeployed when the thesis is complete, not when the market beckons.</div>
+        <span class="timeline-badge gold">Divestment</span>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-date">November 2023</div>
+        <div class="timeline-title">HPT Group: First Institutional Holding</div>
+        <div class="timeline-desc">Westmereglobal establishes its position in HPT Group — an international offshore advisory and structuring firm operating through three legal entities across the United Kingdom, Hong Kong, and Wyoming. HPT Group serves entrepreneurs, founders, family offices, and fintech businesses with compliant cross-border structures spanning 65+ jurisdictions. HPT represents the firm's first long-term institutional holding: a business built on intellectual capital, proprietary methodology, and client trust that takes years to build and decades to displace.</div>
+        <span class="timeline-badge green">Acquisition</span>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-date">November 2025</div>
+        <div class="timeline-title">CCYFX: Regulated Cross-Border Payments</div>
+        <div class="timeline-desc">Westmereglobal establishes its position in CCYFX, a licensed cross-border payments and foreign exchange business with regulated operations in Canada and Hong Kong. The investment reflects a long-held conviction: that the most durable businesses in financial services are those which are difficult to build, expensive to replicate, and indispensable to the clients they serve.</div>
+        <span class="timeline-badge green">Acquisition</span>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-5">
+        <div class="timeline-date">January 2026</div>
+        <div class="timeline-title">CSP Software: Advisory &amp; Technology Group</div>
+        <div class="timeline-desc">Westmereglobal completes its position in CSP Software, a specialist advisory and software group operating as Ravenstone Advisory FZC in Ajman, UAE. The group serves compliance-intensive businesses and professional services firms across the United Kingdom, United Arab Emirates, and United States with enterprise-grade tooling and advisory infrastructure.</div>
+        <span class="timeline-badge green">Acquisition</span>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-5">
+        <div class="timeline-date">March 2026</div>
+        <div class="timeline-title">R&amp;D Tax Credit: Tax Technology</div>
+        <div class="timeline-desc">Westmereglobal acquires R&amp;D Tax Credit as an independent, stand-alone holding. A Wyoming-based software company providing specialist R&amp;D tax credit tools to CPAs and tax professionals across the United States — previously part of CSP Software's portfolio, now separately owned. Four active holdings. A proven exit. The portfolio reflects the high-conviction, permanent-ownership philosophy the firm was built to embody.</div>
+        <span class="timeline-badge green">Acquisition</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PHILOSOPHY
+     ========================================================= -->
+<section id="philosophy">
+  <div class="container">
+    <span class="section-label reveal">Our Philosophy</span>
+    <p class="philosophy-quote reveal reveal-delay-1">"Capital without conviction is just money waiting for somewhere to go. We know exactly where we want to be — and we intend to stay there."</p>
+    <p class="philosophy-cite reveal reveal-delay-2">— William Hodgson, Managing Director</p>
+
+    <div class="philosophy-grid">
+
+      <div class="philosophy-card reveal">
+        <div class="philosophy-card-icon">I</div>
+        <div class="philosophy-card-title">Patient Capital</div>
+        <div class="philosophy-card-desc">We have no fund cycle and no redemption pressure. Our capital is permanent, and our planning horizon matches the natural lifecycle of the businesses we invest in.</div>
+      </div>
+
+      <div class="philosophy-card reveal reveal-delay-1">
+        <div class="philosophy-card-icon">II</div>
+        <div class="philosophy-card-title">Operator Alignment</div>
+        <div class="philosophy-card-desc">We back founders and operators, not financial engineering. We sit alongside management — not above them — and our interests are structurally aligned with theirs over the long run.</div>
+      </div>
+
+      <div class="philosophy-card reveal reveal-delay-2">
+        <div class="philosophy-card-icon">III</div>
+        <div class="philosophy-card-title">Selective by Design</div>
+        <div class="philosophy-card-desc">We pass on more opportunities than we pursue. Concentration is a feature, not a flaw. We invest deeply in a small number of businesses rather than spreading thinly across many.</div>
+      </div>
+
+      <div class="philosophy-card reveal reveal-delay-3">
+        <div class="philosophy-card-icon">IV</div>
+        <div class="philosophy-card-title">Discretion as Default</div>
+        <div class="philosophy-card-desc">We do not publicise our holdings or broadcast our activity. Founders and counterparties work with us in confidence, and we honour that in every interaction.</div>
+      </div>
+
+      <div class="philosophy-card reveal reveal-delay-4">
+        <div class="philosophy-card-icon">V</div>
+        <div class="philosophy-card-title">Regulatory Fluency</div>
+        <div class="philosophy-card-desc">We are comfortable in regulated environments. Our founders' backgrounds in payments licensing, investment advisory, and multi-jurisdictional compliance give us an edge in sectors others find too complex to navigate.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     TEAM
+     ========================================================= -->
+<section id="team">
+  <div class="container">
+    <span class="section-label reveal">Our People</span>
+    <h2 class="team-heading reveal reveal-delay-1">
+      Two founders.<br>
+      <em class="em-green">One long-term view.</em>
+    </h2>
+
+    <div class="team-grid">
+
+      <div class="team-card reveal">
+        <div class="team-initials">WH</div>
+        <div class="team-name">William Hodgson</div>
+        <div class="team-title">Co-Founder &amp; Managing Director</div>
+        <div class="team-bio">
+          Will leads strategic direction and capital allocation at Westmereglobal. He founded the office as a vehicle to build long-duration positions in exceptional businesses — and to remain operationally close to each one. His track record spans regulated financial services, enterprise technology, and professional advisory, with portfolio companies operating across six jurisdictions. Based in the Isle of Man, Will oversees all investment decisions and maintains direct relationships with each portfolio management team.
+        </div>
+        <div class="team-tags">
+          <span class="team-tag">Capital Allocation</span>
+          <span class="team-tag">Regulated Finance</span>
+          <span class="team-tag">Enterprise Tech</span>
+          <span class="team-tag">Isle of Man</span>
+        </div>
+      </div>
+
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-initials">GP</div>
+        <div class="team-name">Gabriel Pincus</div>
+        <div class="team-title">Co-Founder &amp; Managing Director</div>
+        <div class="team-bio">
+          Gabriel co-founded Westmereglobal in February 2022 and serves as Director, contributing to investment selection, portfolio governance, and strategic relationships. Based in Tennessee, USA, he holds FINRA registration as an investment advisor. He holds an MBA from Vanderbilt University's Owen Graduate School of Management, where he was recognised as an Ingram Scholar. In 2015 he founded GA Pincus Funds, a FINRA-registered investment advisory firm, and contributed Chapter 9 to the Bloomberg Visual Guide to ETFs.
+        </div>
+        <div class="team-tags">
+          <span class="team-tag">Tennessee, USA</span>
+          <span class="team-tag">FINRA Registered</span>
+          <span class="team-tag">Investment Advisory</span>
+          <span class="team-tag">Vanderbilt MBA</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACT
+     ========================================================= -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div>
+        <span class="contact-section-label reveal">Get in Touch</span>
+        <h2 class="contact-heading reveal reveal-delay-1">
+          Start a<br>
+          <span style="font-style:italic;color:var(--gold-lt);">conversation.</span>
+        </h2>
+        <p class="contact-sub reveal reveal-delay-2">We do not accept unsolicited investment proposals, but we are always open to introductions — whether from founders who share our values, advisers who know our mandate, or professionals interested in working with us.</p>
+
+      </div>
+
+      <div>
+        <form class="contact-form reveal reveal-delay-1" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">Full Name</label>
+              <input class="form-control" type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="org">Organisation</label>
+              <input class="form-control" type="text" id="org" name="org" placeholder="Company or firm">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="enquiry">Nature of Enquiry</label>
+            <select class="form-control" id="enquiry" name="enquiry">
+              <option value="" disabled selected>Select an option</option>
+              <option value="founder">Founder Introduction</option>
+              <option value="adviser">Adviser / Intermediary</option>
+              <option value="partnership">Strategic Partnership</option>
+              <option value="career">Careers &amp; Talent</option>
+              <option value="media">Press &amp; Media</option>
+              <option value="other">General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Message</label>
+            <textarea class="form-control" id="message" name="message" placeholder="Tell us about yourself and the nature of your enquiry..." required></textarea>
+          </div>
+          <button type="submit" class="btn-gold">
+            Send Enquiry
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+
+        <div class="form-success" id="form-success">
+          <div class="success-check">&#10003;</div>
+          <p>Thank you for your message.</p>
+          <small>We review all enquiries personally and will respond within two to three business days if your enquiry is a good fit.</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-mark">
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+              <path d="M2 4L5.5 14L9 7L12.5 14L16 4" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="footer-logo-text">Westmereglobal</span>
+        </div>
+        <div class="footer-tagline">Patient Capital. Permanent Horizon.</div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#mandate">Our Mandate</a></li>
+          <li><a href="#team">Our People</a></li>
+          <li><a href="#timeline">Our History</a></li>
+          <li><a href="#contact">Make an Introduction</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Portfolio</div>
+        <ul class="footer-links">
+          <li><a href="https://ccyfx.com" target="_blank" rel="noopener">CCYFX</a></li>
+          <li><a href="https://cspsoftware.com" target="_blank" rel="noopener">CSP Software</a></li>
+          <li><a href="https://hpt.group" target="_blank" rel="noopener">HPT Group</a></li>
+          <li><span style="font-size:13px;font-weight:300;color:rgba(255,255,255,.5);">R&amp;D Tax Credit</span></li>
+          <li><a href="#portfolio">View All Holdings</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="cookies.html">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        &copy; 2026 Westmereglobal Limited. All rights reserved.
+      </div>
+      <div class="footer-legal">
+        Registered Office: Unit G02, Eurocity, Europort Avenue, Gibraltar GX11 1AA &middot; westmere.global<br>
+This website is for informational purposes only and does not constitute an offer or invitation to invest.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 12V4M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+<script>
+(function() {
+  'use strict';
+
+  /* ---- Preloader ---- */
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      document.getElementById('preloader').classList.add('hidden');
+      document.body.style.overflow = '';
+    }, 1800);
+  });
+  document.body.style.overflow = 'hidden';
+
+  /* ---- Scroll progress ---- */
+  var progressBar = document.getElementById('scroll-progress');
+  function updateProgress() {
+    var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+
+  /* ---- Navbar scroll ---- */
+  var navbar = document.getElementById('navbar');
+  var backToTop = document.getElementById('back-to-top');
+  function onScroll() {
+    var y = window.pageYOffset;
+    if (y > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+    if (y > 600) {
+      backToTop.classList.add('visible');
+    } else {
+      backToTop.classList.remove('visible');
+    }
+    updateProgress();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---- Hamburger / mobile menu ---- */
+  var hamburgerBtn = document.getElementById('hamburger-btn');
+  var mobileMenu = document.getElementById('mobile-menu');
+  hamburgerBtn.addEventListener('click', function() {
+    var isOpen = mobileMenu.classList.toggle('open');
+    hamburgerBtn.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(function(link) {
+    link.addEventListener('click', function() {
+      mobileMenu.classList.remove('open');
+      hamburgerBtn.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ---- IntersectionObserver for reveal ---- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el) { observer.observe(el); });
+  } else {
+    revealEls.forEach(function(el) { el.classList.add('visible'); });
+  }
+
+  /* ---- Counter animation ---- */
+  function animateCounter(el) {
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    if (isNaN(target)) return;
+    var duration = 1400;
+    var start = null;
+    function step(timestamp) {
+      if (!start) start = timestamp;
+      var progress = Math.min((timestamp - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target);
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        el.textContent = target;
+      }
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var counterObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-target]').forEach(function(el) {
+      counterObserver.observe(el);
+    });
+  }
+
+  /* ---- Accordion ---- */
+  document.querySelectorAll('.accordion-trigger').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var targetId = btn.getAttribute('data-target');
+      var body = document.getElementById(targetId);
+      var isActive = btn.classList.contains('active');
+
+      // Close all
+      document.querySelectorAll('.accordion-trigger').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      document.querySelectorAll('.accordion-body').forEach(function(b) {
+        b.classList.remove('open');
+      });
+
+      // Open clicked if it was not active
+      if (!isActive) {
+        btn.classList.add('active');
+        body.classList.add('open');
+      }
+    });
+  });
+
+  /* ---- Contact form (Formspree) ---- */
+  var form = document.getElementById('contact-form');
+  var successEl = document.getElementById('form-success');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var name = form.querySelector('#name').value.trim();
+    var email = form.querySelector('#email').value.trim();
+    var message = form.querySelector('#message').value.trim();
+    if (!name || !email || !message) {
+      [form.querySelector('#name'), form.querySelector('#email'), form.querySelector('#message')].forEach(function(f) {
+        if (!f.value.trim()) {
+          f.style.borderColor = 'rgba(255,100,100,.6)';
+          f.addEventListener('input', function() { f.style.borderColor = ''; }, { once: true });
+        }
+      });
+      return;
+    }
+    var submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(resp) {
+      if (resp.ok) {
+        form.style.display = 'none';
+        successEl.classList.add('visible');
+      } else {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Enquiry';
+        alert('Something went wrong. Please try again or email us directly.');
+      }
+    }).catch(function() {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Enquiry';
+      alert('Something went wrong. Please try again.');
+    });
+  });
+
+  /* ---- Smooth nav scroll with offset ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      var target = document.querySelector(anchor.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      var offset = navbar.offsetHeight + 16;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+
+})();
+</script>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" role="region" aria-label="Cookie consent" style="position:fixed;bottom:0;left:0;right:0;background:#1A3D30;color:rgba(255,255,255,.85);padding:18px 48px;display:none;align-items:center;justify-content:space-between;gap:24px;z-index:9999;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap;">
+  <p style="font-size:.8rem;font-weight:300;line-height:1.6;flex:1;min-width:260px;margin:0;">We use cookies to understand how visitors use our website. By clicking <strong>Accept</strong> you consent to our use of analytics cookies. <a href="cookies.html" style="color:#B8975A;text-decoration:underline;text-underline-offset:3px;">Cookie Policy</a> &middot; <a href="privacy.html" style="color:#B8975A;text-decoration:underline;text-underline-offset:3px;">Privacy Policy</a></p>
+  <div style="display:flex;gap:12px;flex-shrink:0;">
+    <button id="cookie-decline" style="padding:9px 22px;border-radius:4px;font-size:.78rem;font-weight:400;cursor:pointer;background:transparent;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.25);">Decline</button>
+    <button id="cookie-accept" style="padding:9px 22px;border-radius:4px;font-size:.78rem;font-weight:400;cursor:pointer;background:#B8975A;color:#fff;border:none;">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  if(!localStorage.getItem('wg_cookie_consent')){
+    document.getElementById('cookie-banner').style.display='flex';
+  }
+  document.getElementById('cookie-accept').addEventListener('click',function(){
+    localStorage.setItem('wg_cookie_consent','accepted');
+    document.getElementById('cookie-banner').style.display='none';
+  });
+  document.getElementById('cookie-decline').addEventListener('click',function(){
+    localStorage.setItem('wg_cookie_consent','declined');
+    document.getElementById('cookie-banner').style.display='none';
+  });
+}());
+</script>
+</body>
+</html>
